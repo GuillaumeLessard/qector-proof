@@ -1,0 +1,50 @@
+{
+  "schema": "qector-stim-dem-goldens-v1",
+  "description": "Frozen Stim circuit DetectorErrorModel circuits and expected residual-0 vectors.",
+  "seed": 20260829,
+  "circuits": [
+    {
+      "id": "rep3-circuit",
+      "dem": "error(0.01) D0\nerror(0.01) D1\nerror(0.01) D0 D1",
+      "num_detectors": 2,
+      "test_syndromes": [
+        {"syndrome": [1, 0]},
+        {"syndrome": [0, 1]},
+        {"syndrome": [1, 1]}
+      ]
+    },
+    {
+      "id": "rep4-circuit",
+      "dem": "error(0.01) D0\nerror(0.01) D1\nerror(0.01) D2\nerror(0.01) D0 D1\nerror(0.01) D1 D2",
+      "num_detectors": 3,
+      "test_syndromes": [
+        {"syndrome": [1, 0, 0]},
+        {"syndrome": [0, 1, 1]}
+      ]
+    },
+    {
+      "id": "ring4-dem",
+      "dem": "error(0.01) D0 D1\nerror(0.01) D1 D2\nerror(0.01) D2 D3\nerror(0.01) D3 D0",
+      "num_detectors": 4,
+      "test_syndromes": [
+        {"syndrome": [1, 1, 0, 0]}
+      ]
+    },
+    {
+      "id": "steane-dem",
+      "dem": "error(0.01) D0 D1 D2\nerror(0.01) D0 D3 D4\nerror(0.01) D1 D3 D5",
+      "num_detectors": 6,
+      "test_syndromes": [
+        {"syndrome": [1, 1, 1, 0, 0, 0]}
+      ]
+    },
+    {
+      "id": "surface3-dem",
+      "dem": "error(0.01) D0 D1\nerror(0.01) D1 D2\nerror(0.01) D2 D3\nerror(0.01) D0 D2",
+      "num_detectors": 4,
+      "test_syndromes": [
+        {"syndrome": [1, 0, 1, 0]}
+      ]
+    }
+  ]
+}

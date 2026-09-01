@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "qector-theorem-cert-v1",
+  "title": "qector-theorem-cert-v1",
+  "type": "object",
+  "required": ["schema", "suite", "suite_version", "doi", "license", "orcid", "author", "generated_at_utc", "identity"],
+  "properties": {
+    "schema": { "type": "string" },
+    "suite": { "type": "string" },
+    "suite_version": { "type": "string" },
+    "doi": { "type": "string" },
+    "license": { "type": "string" },
+    "orcid": { "type": "string" },
+    "author": { "type": "string" },
+    "generated_at_utc": { "type": "string" },
+    "identity": { "type": "object" }
+  },
+  "additionalProperties": true
+}

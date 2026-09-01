@@ -1,0 +1,8 @@
+qector-decoder-v3==1.0.0
+numpy>=1.21,<3.0
+sympy>=1.12,<2.0
+paranoid-scientist>=0.2,<1.0
+stim>=1.13,<2.0
+pytest>=7.0,<10.0
+nox
+setuptools>=68

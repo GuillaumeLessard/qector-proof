@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "qector-claim-class-matrix-v1",
+  "title": "qector-claim-class-matrix-v1",
+  "type": "object",
+  "required": ["schema", "suite", "suite_version", "doi", "license", "orcid", "author", "generated_at_utc", "identity", "rows"],
+  "properties": {
+    "schema": { "type": "string" },
+    "suite": { "type": "string" },
+    "suite_version": { "type": "string" },
+    "doi": { "type": "string" },
+    "license": { "type": "string" },
+    "orcid": { "type": "string" },
+    "author": { "type": "string" },
+    "generated_at_utc": { "type": "string" },
+    "identity": { "type": "object" },
+    "rows": { "type": "array" }
+  },
+  "additionalProperties": true
+}

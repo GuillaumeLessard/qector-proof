@@ -1,0 +1,16 @@
+{
+  "schema": "qector-sparse-blossom-syndromes-v1",
+  "description": "Frozen exact syndrome list for SparseBlossom vs Blossom equivalence check.",
+  "seed": 20260829,
+  "code": "ring5",
+  "checks": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0]],
+  "syndromes": [
+    [0, 0, 0, 0, 0],
+    [1, 1, 0, 0, 0],
+    [1, 0, 1, 0, 0],
+    [1, 0, 0, 1, 0],
+    [0, 1, 1, 0, 0],
+    [0, 1, 0, 1, 0],
+    [0, 0, 1, 1, 0]
+  ]
+}

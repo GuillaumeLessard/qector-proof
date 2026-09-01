@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "qector-master-cert-v1.1",
+  "title": "qector-master-cert-v1.1",
+  "type": "object",
+  "required": ["schema", "suite", "suite_version", "doi", "license", "orcid", "author", "generated_at_utc", "identity"],
+  "properties": {
+    "schema": { "type": "string" },
+    "suite": { "type": "string" },
+    "suite_version": { "type": "string" },
+    "doi": { "type": "string" },
+    "license": { "type": "string" },
+    "orcid": { "type": "string" },
+    "author": { "type": "string" },
+    "generated_at_utc": { "type": "string" },
+    "identity": { "type": "object" },
+    "layer_v1_theorems": { "type": "object" },
+    "layer_v1_1_claim_classes": { "type": "object" },
+    "layer_coverage": { "type": "object" }
+  },
+  "additionalProperties": true
+}

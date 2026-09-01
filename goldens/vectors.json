@@ -1,0 +1,43 @@
+{
+  "schema": "qector-golden-vectors-v1",
+  "description": "Frozen (H, s, c_expected_coset) vectors. A decoder may return any coset-equal correction; the suite fails if H c != s or c + c_expected is outside ker(H).",
+  "seed": 20260829,
+  "vectors": [
+    {
+      "id": "ring5-section-5.4",
+      "family": "ring",
+      "n_qubits": 5,
+      "checks": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0]],
+      "syndrome": [1, 0, 1, 0, 0],
+      "c_expected": [0, 1, 1, 0, 0],
+      "note": "Reference Manual section 5.4 short-arc correction (weight 2)."
+    },
+    {
+      "id": "rep5-boundary",
+      "family": "repetition",
+      "n_qubits": 5,
+      "checks": [[0, 1], [1, 2], [2, 3], [3, 4]],
+      "syndrome": [1, 0, 0, 0],
+      "c_expected": [1, 0, 0, 0, 0],
+      "note": "Reference Manual section 7.5 boundary peel."
+    },
+    {
+      "id": "rep5-adjacent",
+      "family": "repetition",
+      "n_qubits": 5,
+      "checks": [[0, 1], [1, 2], [2, 3], [3, 4]],
+      "syndrome": [1, 1, 0, 0],
+      "c_expected": [0, 1, 0, 0, 0],
+      "note": "Reference Manual section 7.5 adjacent-pair peel."
+    },
+    {
+      "id": "steane-e1",
+      "family": "steane",
+      "n_qubits": 7,
+      "checks": [[3, 4, 5, 6], [1, 2, 5, 6], [0, 2, 4, 6]],
+      "syndrome": [1, 1, 0],
+      "c_expected": [0, 0, 0, 0, 0, 1, 0],
+      "note": "Appendix E.1 Steane e = e_5."
+    }
+  ]
+}

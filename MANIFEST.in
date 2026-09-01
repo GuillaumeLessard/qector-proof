@@ -1,0 +1,48 @@
+# MANIFEST.in — sdist inclusion rules for qector-proof-suite
+#
+# These are belt-and-braces.  pyproject.toml also declares
+# `tool.setuptools.package-data` for the .lean / .v / .thy artefacts,
+# so setuptools >= 61 will include them in the wheel without this
+# file.  This MANIFEST.in keeps the rules explicit for sdist builds
+# (which still consult MANIFEST.in even on modern setuptools).
+
+include README.md
+include CHANGELOG.md
+include VERIFICATION.md
+include LICENSE.txt
+include requirements.txt
+include requirements-formal.txt
+include requirements.lock
+include preflight.py
+include QectorDecoder_v3_Reference_Manual_v1.0.0.pdf
+
+# Proof-assistant artefacts live inside the formal_verification package
+# and must ship with both wheel and sdist so that
+# proof_hashes.sha256_file can locate them after pip install.
+recursive-include formal_verification *.lean
+recursive-include formal_verification *.v
+recursive-include formal_verification *.thy
+
+# Sidecar / artefact JSONs (so an installed wheel is still auditable).
+recursive-include proof_artifacts *.json
+recursive-include proof_artifacts *.sha256
+recursive-include proof_artifacts *.lean
+recursive-include proof_artifacts *.v
+recursive-include proof_artifacts *.thy
+recursive-include proof_artifacts *.provenance.json
+
+# Pyproject / setuptools / packaging config
+include pyproject.toml
+include MANIFEST.in
+include noxfile.py
+include todo.txt
+
+# Exclude junk / local envs from sdist (todo A: exclude .venv and junk from public release archives)
+global-exclude .venv venv __pycache__ *.pyc *.pyo *.pyd *~ .DS_Store Thumbs.db
+prune .venv
+prune venv
+prune __pycache__
+prune .pytest_cache
+prune .nox
+exclude proof_artifacts/*.log
+exclude *.log

@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "qector-claim-cert-v1.1",
+  "title": "qector-claim-cert-v1.1",
+  "type": "object",
+  "required": ["schema", "suite", "suite_version", "doi", "license", "orcid", "author", "generated_at_utc", "identity", "claim_class", "claim_boundary"],
+  "properties": {
+    "schema": { "type": "string" },
+    "suite": { "type": "string" },
+    "suite_version": { "type": "string" },
+    "doi": { "type": "string" },
+    "license": { "type": "string" },
+    "orcid": { "type": "string" },
+    "author": { "type": "string" },
+    "generated_at_utc": { "type": "string" },
+    "identity": { "type": "object" },
+    "claim_class": { "type": "string" },
+    "claim_boundary": { "type": "string" }
+  },
+  "additionalProperties": true
+}

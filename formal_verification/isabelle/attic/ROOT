@@ -1,0 +1,16 @@
+chapter QECTOR
+
+session Qector_B1 = "HOL-Library" +
+  description \<open>
+    QECTOR B1/cardinality-compatibility bridge theory.
+    Build is standalone on vanilla Isabelle/HOL (no AFP dependency).
+    The external Isabelle-Graph-Library (Abdulaziz & Mehlhorn,
+    session Blossom, directory Edmonds_Blossom_Algorithm,
+    arXiv:2412.20878) is the authoritative cardinality-matching
+    result this theory is compatible with; see Qector_B1.thy header
+    for the honest account of what is proved here vs. what is
+    attributed externally.
+  \<close>
+  options [document = false]
+  theories
+    Qector_B1

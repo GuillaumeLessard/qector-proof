@@ -1,0 +1,135 @@
+name: qector-proof-suite
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  cpu:
+    name: cpu-${{ matrix.os }}-py${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04, macos-14, windows-2022]
+        python-version: ["3.10", "3.11", "3.12"]
+    env:
+      QECTOR_SILENT: "1"
+      CERT_STRICT: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Hashed runtime install
+        run: python -m pip install --upgrade pip; python -m pip install --require-hashes -r requirements.lock
+      - name: Formal extras (Git pin for symproof)
+        run: python -m pip install -r requirements-formal.txt
+      - name: Syntax
+        run: python -m compileall -q certification math_proofs theorems_v10 claims_v11 formal_verification qector_proof_suite.py preflight.py
+      - name: Collection safety
+        run: python -m pytest tests --collect-only -q
+      - name: Preflight CERT_STRICT
+        run: python preflight.py
+      - name: CPU suite
+        run: python qector_proof_suite.py
+      - name: Non-GPU pytest
+        run: python -m pytest tests -q -m "not gpu"
+      - name: Upload proof_artifacts (Linux 3.12 reference)
+        if: matrix.os == 'ubuntu-24.04' && matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-artifacts-linux-py312
+          path: proof_artifacts/
+
+  formal:
+    name: lean-coq-compile
+    runs-on: ubuntu-24.04
+    needs: cpu
+    env:
+      QECTOR_SILENT: "1"
+      CERT_STRICT: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install elan (reads formal_verification/lean/lean-toolchain)
+        run: |
+          curl -O --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh
+          chmod u+x elan-init.sh
+          ./elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install Coq 8.18
+        run: sudo apt-get update && sudo apt-get install -y coq
+      - name: Coq cited theory
+        run: |
+          coqc -v
+          coqc formal_verification/coq/QectorCoq.v
+          test -f formal_verification/coq/QectorCoq.vo
+          sha256sum formal_verification/coq/QectorCoq.v formal_verification/coq/QectorCoq.vo
+      - name: Lean cited theory
+        working-directory: formal_verification/lean
+        run: |
+          lake --version
+          lake build
+          test -f .lake/build/lib/lean/QectorLean.olean
+          mkdir -p ../../proof_artifacts/lean
+          cp .lake/build/lib/lean/QectorLean.olean ../../proof_artifacts/lean/QectorLean.olean
+          sha256sum QectorLean.lean ../../proof_artifacts/lean/QectorLean.olean
+      - name: Fail if QectorLean.lean changed without rebuild
+        run: |
+          python -m pip install --require-hashes -r requirements.lock
+          python -m formal_verification hashes --write
+          python - <<'PY'
+          from formal_verification.proof_hashes import summary
+          s = summary()
+          assert s['lean']['compilation_status'] == 'compiled', s['lean']
+          assert s['coq']['compilation_status'] == 'compiled', s['coq']
+          PY
+      - name: Upload kernel objects
+        uses: actions/upload-artifact@v4
+        with:
+          name: kernel-objects
+          path: |
+            formal_verification/coq/QectorCoq.vo
+            proof_artifacts/lean/QectorLean.olean
+            proof_artifacts/coq_bridge.json
+            proof_artifacts/lean4_mathlib_overview.json
+
+  gpu:
+    name: gpu-optional
+    runs-on: ubuntu-latest
+    needs: cpu
+    env:
+      QECTOR_SILENT: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install --require-hashes -r requirements.lock
+      - name: GPU probe (never required for default green)
+        run: |
+          python - <<'PY'
+          import os, sys
+          os.environ.setdefault("QECTOR_SILENT", "1")
+          require = os.environ.get("QECTOR_REQUIRE_GPU", "").strip() in {"1", "true", "TRUE"}
+          try:
+              import qector_decoder_v3 as q
+              cuda = bool(getattr(q, "cuda_is_available", lambda: False)())
+              opencl = bool(getattr(q, "opencl_is_available", lambda: False)())
+          except Exception as exc:
+              cuda, opencl = False, False
+              print("GPU probe error:", type(exc).__name__, exc)
+          print(f"CUDA available = {cuda}, OpenCL available = {opencl}")
+          if require and not cuda:
+              print("QECTOR_REQUIRE_GPU=1 but no CUDA.")
+              sys.exit(1)
+          if not (cuda or opencl):
+              print("No CUDA/OpenCL; GPU tests skipped with reason (todo2 P2.4).")
+              sys.exit(0)
+          sys.exit(0)
+          PY

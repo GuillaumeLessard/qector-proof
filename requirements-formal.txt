@@ -1,0 +1,24 @@
+# QECTOR Proof Suite — formal verification extras
+# =================================================
+#
+# This file pins the OPTIONAL dependencies of the formal-verification
+# layer.  The basic certified run does NOT need any of these.
+#
+# Install with one of:
+#     pip install -r requirements-formal.txt
+#     pip install -e .[formal]
+#
+# Each package is used only inside `try: import ...` blocks in
+# `formal_verification/`, so a missing package degrades gracefully
+# (the affected function is skipped or reported as unavailable;
+# the master cert does not depend on it).
+#
+# Base runtime (from requirements.txt) is required:
+#   qector-decoder-v3==1.0.0, numpy, stim, pytest, etc.
+
+z3-solver>=4.12,<6.0
+cvc5>=1.1,<2.0
+provably>=0.2,<1.0
+# symproof 0.1.0 via Git (audited commit, BlockScience/sympy-proof)
+# Pinned to commit 2244e0d34a0b1588993abe91d5ba1aac5975ad6e (see pip install git+https...)
+symproof @ git+https://github.com/BlockScience/sympy-proof.git@2244e0d34a0b1588993abe91d5ba1aac5975ad6e

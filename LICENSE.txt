@@ -1,0 +1,9 @@
+QECTOR Proof Suite
+Copyright (c) iD01t Productions / Guillaume Lessard
+
+Source-available. Free for academic, personal and non-commercial research.
+Commercial use requires a paid licence: https://qector.store/pricing
+
+Contact: admin@qector.store
+DOI: https://doi.org/10.5281/zenodo.21941046
+ORCID: 0009-0000-3465-3753

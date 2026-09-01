@@ -1,0 +1,118 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qector-proof-suite"
+version = "1.2.1"
+description = "Executable certification suite for qector-decoder-v3 v1.0.0 against Reference Manual v1.0.0 (DOI 10.5281/zenodo.21941046)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Source-available (free for academic/personal/non-commercial research; commercial licence required)" }
+authors = [{ name = "Guillaume Lessard / iD01t Productions" }]
+keywords = [
+    "quantum-computing",
+    "error-correction",
+    "qec",
+    "decoder",
+    "surface-code",
+    "certification",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    # IUT (pinned to the certified version).
+    "qector-decoder-v3==1.0.0",
+    # Numerical core.
+    "numpy>=1.21,<3.0",
+    # Symbolic algebra: used unconditionally in qector_proof_suite.py
+    # and formal_verification/sympy_bundles.py.
+    "sympy>=1.12,<2.0",
+    # Runtime contracts on GF(2) helpers and decoder-facing
+    # functions; import name is `paranoid` (PyPI name is
+    # `paranoid-scientist`).
+    "paranoid-scientist>=0.2,<1.0",
+    # Stim round-trip + DEM parsing in claims_v11 / qector_proof_suite.
+    "stim>=1.13,<2.0",
+    # Test framework used by the certified test suite and the new
+    # tests/test_proof_hashes.py module.
+    "pytest>=7.0,<10.0",
+]
+
+[project.optional-dependencies]
+# The `formal` extra pulls in the SMT / lightweight verification tools
+# used by the formal_verification/ layer.  Each of these is imported
+# only inside `try:` blocks, so a missing package degrades gracefully
+# (the affected oracle is reported as unavailable; the master cert
+# does not depend on it).
+# symproof is installed from Git to pin the audited commit (BlockScience
+# sympy-proof 0.1.0, commit 2244e0d). See requirements-formal.txt.
+formal = [
+    "z3-solver>=4.12,<6.0",
+    "cvc5>=1.1,<2.0",
+    "provably>=0.2,<1.0",
+    "symproof @ git+https://github.com/BlockScience/sympy-proof.git@2244e0d34a0b1588993abe91d5ba1aac5975ad6e",
+]
+# `stim` is a hard dep but exposed as an extra for users who want
+# the opt-in convenience; the same wheel is installed either way.
+stim = ["stim>=1.13,<2.0"]
+# `dev` is for contributors and CI.
+dev = ["pytest>=7.0,<10.0", "nox>=2022.1"]
+# `all` is everything (the union of `dependencies` + `formal`).
+all = [
+    "z3-solver>=4.12,<6.0",
+    "cvc5>=1.1,<2.0",
+    "provably>=0.2,<1.0",
+    "symproof @ git+https://github.com/BlockScience/sympy-proof.git@2244e0d34a0b1588993abe91d5ba1aac5975ad6e",
+]
+
+[project.urls]
+Homepage = "https://www.qector.store"
+Documentation = "https://doi.org/10.5281/zenodo.21941046"
+
+[project.scripts]
+qector-proof-suite = "qector_proof_suite:main"
+qector-proof-hashes = "formal_verification.proof_hashes:main"
+qector-preflight = "preflight:main"
+
+[tool.setuptools]
+py-modules = ["qector_proof_suite", "conftest", "preflight"]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["certification*", "math_proofs*", "theorems_v10*", "claims_v11*", "formal_verification*"]
+
+[tool.setuptools.package-data]
+formal_verification = [
+    "lean/*.lean",
+    "lean/lean-toolchain",
+    "lean/lakefile.lean",
+    "lean/lake-manifest.json",
+    "coq/*.v",
+    "isabelle/attic/*.thy",
+    "isabelle/attic/ROOT",
+    "isabelle/attic/README.md",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["theorems_v10", "claims_v11", "math_proofs", "tests"]
+python_files = ["*.py"]
+python_classes = ["Test*"]
+addopts = "-q"
+markers = [
+    "gpu: requires CUDA or OpenCL on the host",
+    "slow: large-distance or Stim round-trip",
+    "colour: ColourCodeDecoder DEM path",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
