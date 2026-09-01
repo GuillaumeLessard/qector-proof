@@ -13,6 +13,7 @@ RUNTIME = [
     ("cryptography", "50.0.1"),
     ("cffi", "2.1.1"),
     ("pycparser", "3.0"),
+    ("typing-extensions", "4.16.0"),
     ("numpy", "2.2.6"),
     ("sympy", "1.14.0"),
     ("mpmath", "1.3.0"),
