@@ -1,0 +1,32 @@
+{
+  "fault_tolerance": {
+    "status": "Out of scope for current algebraic decoder contracts; keep as watcher",
+    "tool": "Fault-tolerance symbolic execution (2025) for logical ops on surface/toric",
+    "use_for_qector": "Future when logical Clifford gates added; tracks logical error propagation through code deformations"
+  },
+  "qecv": {
+    "paper": "arXiv:2111.13728 QECV",
+    "qector_mapping": {
+      "gstab": "fv_is_in_im_HT(H, c+e) check in math_proofs/layer.py:prove_T2",
+      "post_condition": "CertificationArtifact.record with Hc=s",
+      "syndrome_assertion": "syndrome_faithful(H,c,s) with Z3 oracle"
+    },
+    "relationship_to_veriqec": "QECV introduced stabilizer assertions + verified decoder logic; Veri-QEC extends with Pauli-error reduction and SMT automation",
+    "still_relevant_ideas": [
+      "gstab assertion: `assert g in Stab`  (stabilizer group membership)",
+      "fv_syndrome assertion: `assert Hc == s` as loop invariant",
+      "decoder post-condition: `ensures Hc==s` for matching decoders",
+      "degeneracy handling via coset quantification"
+    ]
+  },
+  "quantumse": {
+    "status": "Monitor; run symbolic execution on SparseBlossom edge-case where w ties cause degeneracy",
+    "tool": "QuantumSE (Fang & Ying 2024) \u2014 symbolic execution for QEC bug finding",
+    "use_for_qector": "Complementary bug-finding on decoder control flow; not a proof but finds corner-case where Hc!=s"
+  },
+  "stim": {
+    "integration": "B4 Stim DEM round-trip validates Stim->QECTOR graph conversion but does not claim formal verification",
+    "rationale": "Stim gives statistical LER samples; SMT gives proof for weight\u2264t. Both needed, distinct claim boundaries (TODO 7)",
+    "role": "Stim simulation baselines already in QECTOR goldens \u2014 kept as complementary, not formal"
+  }
+}

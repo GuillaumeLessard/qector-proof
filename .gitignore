@@ -5,7 +5,10 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .nox/
-proof_artifacts/
+# proof_artifacts/ holds the committed evidence bundle (certified proofs,
+# hashes, EVIDENCE_INDEX.md) that preflight/tests expect to exist -- do not
+# blanket-ignore it. Ignore only the scratch dirs used for ad-hoc re-runs.
+proof_artifacts_run_*/
 *.log
 .DS_Store
 Thumbs.db

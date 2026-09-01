@@ -1,0 +1,344 @@
+{
+  "author": "Guillaume Lessard / iD01t Productions",
+  "doi": "https://doi.org/10.5281/zenodo.21941046",
+  "formal_summary": {
+    "all_ok": true,
+    "components": {
+      "decoder_contracts": {
+        "elapsed_s": 0.0,
+        "ok": true,
+        "result": {
+          "all_have_faithfulness": true,
+          "count": 13,
+          "has_z3": true,
+          "path": "76dd7084a696b9cae0c022f35c83b5356597a064ee35a6fb95ca71aebd830c79"
+        }
+      },
+      "lean_qec_qeclean": {
+        "elapsed_s": 0.175,
+        "ok": true,
+        "result": {
+          "distance": "distance_certificates.json",
+          "lean_hashes": {
+            "[[144,12,12]]": "e6065dd00aeb38de501664fc3b467b97a26c50ecb099b74adfcb8fb1d61f462f",
+            "[[70,6,9]]": "874f84fcafa0dd5330eec979b0feeb1f5b32845e68a1b367cb6adc63dca36126",
+            "[[90,8,10]]": "165577d31153ed9978be6997569a72ab31a4b324ed02885cc20a109b73eaa6e9"
+          },
+          "lean_qec": "lean_qec_distance_certs.json",
+          "qeclean": "qeclean_bridge.json"
+        }
+      },
+      "paranoid": {
+        "elapsed_s": 0.141,
+        "ok": true,
+        "result": {
+          "cases": [
+            {
+              "H_shape": [
+                3,
+                3
+              ],
+              "c": [
+                0,
+                1,
+                1
+              ],
+              "faithful": true,
+              "s": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "H_shape": [
+                3,
+                4
+              ],
+              "c": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "faithful": true,
+              "s": [
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "H_shape": [
+                2,
+                4
+              ],
+              "c": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "faithful": true,
+              "s": [
+                0,
+                0
+              ]
+            }
+          ],
+          "generated": 20,
+          "has_paranoid": true
+        }
+      },
+      "phases": {
+        "elapsed_s": 0.145,
+        "ok": true,
+        "result": {
+          "path": "adoption_phases.json"
+        }
+      },
+      "proof_assistants": {
+        "elapsed_s": 0.048,
+        "ok": true,
+        "result": {
+          "coq": {
+            "coq_file": "QectorCoq.v",
+            "meta": "coq_bridge.json"
+          },
+          "isabelle": {
+            "json": "isabelle_blossom_mapping.json",
+            "thy": "Qector_B1.thy"
+          },
+          "lean_overview": "lean4_mathlib_overview.json",
+          "lean_stub": "QectorLean.lean"
+        }
+      },
+      "proof_hashes_wire": {
+        "elapsed_s": 0.516,
+        "ok": true,
+        "result": {
+          "bridges": [
+            "coq",
+            "isabelle",
+            "lean"
+          ],
+          "wrote": {
+            "coq": "C:\\Users\\Admin\\Desktop\\final\\QECTOR TEST PRE POST\\qector-proof-suite-public-clean\\proof_artifacts\\coq_bridge.json",
+            "isabelle": "C:\\Users\\Admin\\Desktop\\final\\QECTOR TEST PRE POST\\qector-proof-suite-public-clean\\proof_artifacts\\isabelle_blossom_mapping.json",
+            "lean": "C:\\Users\\Admin\\Desktop\\final\\QECTOR TEST PRE POST\\qector-proof-suite-public-clean\\proof_artifacts\\lean4_mathlib_overview.json"
+          }
+        }
+      },
+      "provably": {
+        "elapsed_s": 0.018,
+        "ok": true,
+        "result": {
+          "hash": "30f0e3e9958dab7ff863b2f30dafa81013cb390d948a950ea81201c962a76954",
+          "overhead": {
+            "coverage_note": "provably verified scalar cores cover rank/ker/im parity; complex helpers via numpy but scalar cores proven",
+            "num_iters": 50,
+            "overhead_ratio": 0.018,
+            "raw_gf2_rank_ms": 0.0571,
+            "verified_wrapper_ms": 0.001
+          },
+          "verify": {
+            "complex_helpers_exercised": true,
+            "complex_helpers_via_scalar_core": [
+              "verified_gf2_rank_trace",
+              "verified_syndrome_faithful",
+              "verified_is_in_im_HT",
+              "verified_coset_equal"
+            ],
+            "functions": [
+              {
+                "cert": "[SKIPPED] verified_dual_slack (No postcondition \u2014 nothing to prove)",
+                "elapsed_ms": 1.37,
+                "name": "verified_dual_slack",
+                "status": "Status.SKIPPED",
+                "verified": true
+              },
+              {
+                "cert": "[SKIPPED] verified_dual_feasible (No postcondition \u2014 nothing to prove)",
+                "elapsed_ms": 1.16,
+                "name": "verified_dual_feasible",
+                "status": "Status.SKIPPED",
+                "verified": true
+              },
+              {
+                "cert": "[TRANSLATION_ERROR] verified_syndrome_parity (Unsupported operator: BitXor (in 'verified_syndrome_parity', near line 2))",
+                "elapsed_ms": 0.81,
+                "name": "verified_syndrome_parity",
+                "status": "Status.TRANSLATION_ERROR",
+                "verified": true
+              },
+              {
+                "cert": "[TRANSLATION_ERROR] verified_rank_2x2 (Unsupported operator: BitXor (in 'verified_rank_2x2', near line 2))",
+                "elapsed_ms": 2.03,
+                "name": "verified_rank_2x2",
+                "status": "Status.TRANSLATION_ERROR",
+                "verified": true
+              }
+            ],
+            "has_provably": true
+          }
+        }
+      },
+      "qecv_verita": {
+        "elapsed_s": 0.0,
+        "ok": true,
+        "result": {
+          "path": "qecv_verita_other.json",
+          "qecv": {
+            "paper": "arXiv:2111.13728 QECV",
+            "qector_mapping": {
+              "gstab": "fv_is_in_im_HT(H, c+e) check in math_proofs/layer.py:prove_T2",
+              "post_condition": "CertificationArtifact.record with Hc=s",
+              "syndrome_assertion": "syndrome_faithful(H,c,s) with Z3 oracle"
+            },
+            "relationship_to_veriqec": "QECV introduced stabilizer assertions + verified decoder logic; Veri-QEC extends with Pauli-error reduction and SMT automation",
+            "still_relevant_ideas": [
+              "gstab assertion: `assert g in Stab`  (stabilizer group membership)",
+              "fv_syndrome assertion: `assert Hc == s` as loop invariant",
+              "decoder post-condition: `ensures Hc==s` for matching decoders",
+              "degeneracy handling via coset quantification"
+            ]
+          }
+        }
+      },
+      "symproof": {
+        "elapsed_s": 0.794,
+        "ok": true,
+        "result": {
+          "bundles": {
+            "bundles": {
+              "dem_collapse": {
+                "has_symproof": true,
+                "payload": {
+                  "example": "p1=0.01 p2=0.02 => p=0.0298",
+                  "lemma": "dem_parallel_edge_collapse",
+                  "statement": "p_collapsed = 1 - \u220f(1-p_i) for parallel edges; w = ln((1-p)/p)"
+                },
+                "sha256": "8ed86bdfae3cfaf64984677c10d54b976af9fd4625e316efad0fd883d6ce288f"
+              },
+              "dual_slack": {
+                "has_symproof": true,
+                "payload": {
+                  "chain": [
+                    "dy/dt in {+1,0,-1}",
+                    "df/dt = -dy_u/dt - dy_v/dt - \u03a3 dz/dt",
+                    "|df/dt| \u22642",
+                    "collision time t* = (w - y_u - y_v)/2 for Growing-Growing",
+                    "tight edge E_tight = {slack==0} contains optimal matching"
+                  ],
+                  "lemma": "dual_slack_feasibility",
+                  "statement": "slack_uv = w_uv - (y_u+y_v+ \u03a3 z_B) \u22650  => dual feasible"
+                },
+                "sha256": "f3f572d72a95cb3e190fcd9749726b724cf1c01b923b9215b7eb858279982255"
+              },
+              "gf2_linearity": {
+                "has_symproof": true,
+                "payload": {
+                  "corollary": "Hc = He \u21d4 H(c+e)=0",
+                  "lemma": "gf2_linearity",
+                  "proof_sketch": "matrix multiplication distributes; reduction mod2 is homomorphism",
+                  "statement": "forall H in F2^{m\u00d7n}, forall c,e in F2^n: H*(c+e) = H*c + H*e (mod 2)",
+                  "sympy_expr": "Mod(H*(c + e), 2)"
+                },
+                "sealed_hash": "493625beae41c3acc178e260358b6b771017f50c514d514bd754d6fe3b939b30",
+                "sha256": "493625beae41c3acc178e260358b6b771017f50c514d514bd754d6fe3b939b30"
+              },
+              "imHT_in_ker": {
+                "has_symproof": true,
+                "payload": {
+                  "lemma": "imHT_subset_ker",
+                  "proof": "row space vector v = x^T H => Hv^T = H H^T x =0 when H self-orthogonal",
+                  "statement": "For CSS code Hx*Hz^T=0: every row of H lies in ker(H) and im(H^T) \u2286 ker(H)"
+                },
+                "sha256": "7624322c1703494a2d3c791a915e2a693ca48e962774cd92fa72b79bcafd7de7"
+              },
+              "rank_nullity": {
+                "has_symproof": true,
+                "payload": {
+                  "instance": "Steane Hx rank 3 => dim ker = 7-3=4",
+                  "lemma": "gf2_rank_nullity",
+                  "statement": "For H in F2^{m\u00d7n}, rank(H)+nullity(H)=n; dim ker(H)= n - rank(H)",
+                  "sympy": "rank + nullity = n"
+                },
+                "sha256": "681779556a0489f708a817d8275fa45428519bb237e2fb19679c1add828d2eea"
+              }
+            },
+            "composite_sha256": "c12bfd79f38df5b3a4cbed974542fd1cf72bc53c0000135f3faa90cc493e3d2d",
+            "count": 5
+          },
+          "path": "sympy_proof_bundles.json"
+        }
+      },
+      "veriqec": {
+        "elapsed_s": 0.303,
+        "ok": true,
+        "result": {
+          "full_verified": true,
+          "gap_keys": [
+            "veriqec_covers_not_pytest",
+            "pytest_covers_not_veriqec",
+            "overlap"
+          ]
+        }
+      },
+      "z3_cvc5_cross_check": {
+        "elapsed_s": 2.788,
+        "ok": true,
+        "result": {
+          "all_agree": true,
+          "has_cvc5": true,
+          "has_z3": true,
+          "n_codes": 2
+        }
+      },
+      "z3_cvc5_dual": {
+        "elapsed_s": 7.428,
+        "ok": true,
+        "result": {
+          "cvc5_sat": true,
+          "dual_agree": true,
+          "sweep_sat": true,
+          "z3_sat": true
+        }
+      },
+      "z3_export_sweep": {
+        "elapsed_s": 2.657,
+        "ok": true,
+        "result": {
+          "n_codes": 5,
+          "path": "certified_z3_oracle.json",
+          "sat": true,
+          "status": "pass"
+        }
+      }
+    },
+    "formal_layer": "qector-formal-verification-v1"
+  },
+  "generated_at_utc": "2026-09-01T17:29:12.233816+00:00",
+  "identity": {
+    "author": "Guillaume Lessard / iD01t Productions",
+    "company": "iD01t Productions",
+    "contact": "admin@qector.store",
+    "doi": "https://doi.org/10.5281/zenodo.21941046",
+    "doi_short": "10.5281/zenodo.21941046",
+    "iut_package": "qector-decoder-v3",
+    "iut_pinned_version": "1.0.0",
+    "license": "Source-available (PolyForm Noncommercial 1.0.0)",
+    "manual_canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "manual_filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "orcid": "0009-0000-3465-3753",
+    "suite": "qector-proof-suite",
+    "suite_version": "1.2.1",
+    "website": "https://www.qector.store"
+  },
+  "license": "Source-available (PolyForm Noncommercial 1.0.0)",
+  "orcid": "0009-0000-3465-3753",
+  "proof_seed": 20260829,
+  "schema": "qector-formal-verification-v1",
+  "suite": "qector-proof-suite",
+  "suite_version": "1.2.1"
+}

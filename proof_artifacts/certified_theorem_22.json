@@ -1,0 +1,110 @@
+{
+  "author": "Guillaume Lessard / iD01t Productions",
+  "claim_boundary": "Section 13.3: 'bit-identity tested; performance not claimed'. The test pins the bit-identity contract on the CPU path; GPU / OpenCL are bit-identity on tested configurations only.",
+  "claim_class": "CPU batch bit-identity",
+  "doi": "https://doi.org/10.5281/zenodo.21941046",
+  "environment": {
+    "architecture": "64bit",
+    "captured_at_utc": "2026-09-01T17:29:28.107792+00:00",
+    "cpu_model": "AMD64 Family 22 Model 48 Stepping 1, AuthenticAMD",
+    "executable_name": "python.exe",
+    "git_commit": "cea006432239835c52fd29960131a70d0bff4477",
+    "hardware": {
+      "cuda_available": false,
+      "opencl_available": false
+    },
+    "iut": {
+      "distribution_match": true,
+      "distribution_version": "1.0.0",
+      "extension_name": "qector_decoder_v3.cp312-win_amd64.pyd",
+      "extension_sha256": "f2b4c60c5b96d2c764afe69c2b5a55c87026fe83e742ec025382d927c1b9ecb7",
+      "importable": true,
+      "observed_version": "1.0.0",
+      "package": "qector-decoder-v3",
+      "pinned_version": "1.0.0"
+    },
+    "machine": "AMD64",
+    "numpy": "2.2.6",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "proof_seed": 20260829,
+    "python": "3.12.0",
+    "python_implementation": "CPython",
+    "release": "11",
+    "system": "Windows"
+  },
+  "finished_at": "2026-09-01T17:29:28.139541+00:00",
+  "generated_at_utc": "2026-09-01T17:29:28.139541+00:00",
+  "identity": {
+    "author": "Guillaume Lessard / iD01t Productions",
+    "company": "iD01t Productions",
+    "contact": "admin@qector.store",
+    "doi": "https://doi.org/10.5281/zenodo.21941046",
+    "doi_short": "10.5281/zenodo.21941046",
+    "iut_package": "qector-decoder-v3",
+    "iut_pinned_version": "1.0.0",
+    "license": "Source-available (PolyForm Noncommercial 1.0.0)",
+    "manual_canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "manual_filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "orcid": "0009-0000-3465-3753",
+    "suite": "qector-proof-suite",
+    "suite_version": "1.2.1",
+    "website": "https://www.qector.store"
+  },
+  "iut": {
+    "observed_version": "1.0.0",
+    "package": "qector-decoder-v3",
+    "pinned_version": "1.0.0",
+    "version_match": true
+  },
+  "license": "Source-available (PolyForm Noncommercial 1.0.0)",
+  "manual": {
+    "canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "observed_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc"
+  },
+  "orcid": "0009-0000-3465-3753",
+  "proof_seed": 20260829,
+  "reference_manual": {
+    "advertised_zenodo_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "drift_from_canonical": false,
+    "filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "observed_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "present": true
+  },
+  "results": [
+    {
+      "note": "Claim 22: BatchDecoder is bit-identical to single-shot UnionFindDecoder on all 5 shots of the rep(5) batch.",
+      "passed": true,
+      "test": "test_T22_01_batch_decoder_bit_equal_to_singleshot"
+    },
+    {
+      "note": "Claim 22: CPUBatchDecoder is bit-identical to single-shot UnionFindDecoder on all 5 shots of the rep(5) batch.",
+      "passed": true,
+      "test": "test_T22_02_cpu_batch_decoder_bit_equal_to_singleshot"
+    },
+    {
+      "note": "Claim 22: CPUBatchDecoder parallel path is bit-identical to single-shot UnionFindDecoder on all 5 shots.",
+      "passed": true,
+      "test": "test_T22_03_cpu_batch_decoder_parallel_bit_equal"
+    }
+  ],
+  "schema": "qector-claim-cert-v1.1",
+  "started_at": "2026-09-01T17:29:27.836823+00:00",
+  "suite": "qector-proof-suite",
+  "suite_version": "1.2.1",
+  "summary": {
+    "failed": 0,
+    "passed": 3,
+    "success": true,
+    "tests_run": 3
+  },
+  "theorem": {
+    "decoder_family": "BatchDecoder, CPUBatchDecoder, UnionFindDecoder",
+    "evidence_anchor": "Section 13.2 (Theorem 16); section 13.3 (CPU / GPU / OpenCL bit-identity); Table 19.1 row 4; Appendix C test_batch_bit_identity.py.",
+    "manual_section": "13.2 / 13.3 / Table 19.1 (row 4)",
+    "number": 22,
+    "statement": "BatchDecoder and CPUBatchDecoder return a correction that is bit-identical to the single-shot decoder on every shot of the input batch. The CPU path is the bit-identity baseline that the GPU and OpenCL paths inherit.",
+    "title": "CPU BatchDecoder bit-identity"
+  }
+}

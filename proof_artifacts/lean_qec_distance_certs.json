@@ -1,0 +1,53 @@
+{
+  "certificates": {
+    "[[144,12,12]]": {
+      "certificate_hash": "e6065dd00aeb38de501664fc3b467b97a26c50ecb099b74adfcb8fb1d61f462f",
+      "code": "[[144,12,12]]",
+      "d_claim": 12,
+      "family": "bivariate_bicycle_gross",
+      "formally_verified": false,
+      "k": 12,
+      "lean_module": "LeanQEC.BivariateBicycle.Code144_12_12",
+      "lean_statement": "literature citation only: Lean-QEC (arXiv:2605.16523) lists [[144,12,12]] as a distance claim; this suite does not vendor a compiled Lean-QEC proof object",
+      "n": 144,
+      "proof_object": null,
+      "status": "literature_citation_only",
+      "verification": "NOT machine-checked in this suite. Hash is of the citation string only (todo2 P1.8). D2 requires a compiled Lean-QEC .olean, which is not shipped."
+    },
+    "[[70,6,9]]": {
+      "certificate_hash": "874f84fcafa0dd5330eec979b0feeb1f5b32845e68a1b367cb6adc63dca36126",
+      "code": "[[70,6,9]]",
+      "d_claim": 9,
+      "family": "bivariate_bicycle",
+      "formally_verified": false,
+      "k": 6,
+      "lean_module": "LeanQEC.BivariateBicycle.Code70_6_9",
+      "lean_statement": "literature citation only: Lean-QEC (arXiv:2605.16523) lists [[70,6,9]] as a distance claim; this suite does not vendor a compiled Lean-QEC proof object",
+      "n": 70,
+      "proof_object": null,
+      "status": "literature_citation_only",
+      "verification": "NOT machine-checked in this suite. Hash is of the citation string only (todo2 P1.8). D2 requires a compiled Lean-QEC .olean, which is not shipped."
+    },
+    "[[90,8,10]]": {
+      "certificate_hash": "165577d31153ed9978be6997569a72ab31a4b324ed02885cc20a109b73eaa6e9",
+      "code": "[[90,8,10]]",
+      "d_claim": 10,
+      "family": "bivariate_bicycle",
+      "formally_verified": false,
+      "k": 8,
+      "lean_module": "LeanQEC.BivariateBicycle.Code90_8_10",
+      "lean_statement": "literature citation only: Lean-QEC (arXiv:2605.16523) lists [[90,8,10]] as a distance claim; this suite does not vendor a compiled Lean-QEC proof object",
+      "n": 90,
+      "proof_object": null,
+      "status": "literature_citation_only",
+      "verification": "NOT machine-checked in this suite. Hash is of the citation string only (todo2 P1.8). D2 requires a compiled Lean-QEC .olean, which is not shipped."
+    }
+  },
+  "hashes": {
+    "[[144,12,12]]": "e6065dd00aeb38de501664fc3b467b97a26c50ecb099b74adfcb8fb1d61f462f",
+    "[[70,6,9]]": "874f84fcafa0dd5330eec979b0feeb1f5b32845e68a1b367cb6adc63dca36126",
+    "[[90,8,10]]": "165577d31153ed9978be6997569a72ab31a4b324ed02885cc20a109b73eaa6e9"
+  },
+  "integration_note": "For any new qLDPC/bicycle code added to QECTOR, obtain Lean-QEC distance certificate and record hash next to manual SHA-256 (Phase D).",
+  "source": "Lean-QEC arXiv:2605.16523"
+}

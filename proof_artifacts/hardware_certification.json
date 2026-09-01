@@ -1,0 +1,128 @@
+{
+  "author": "Guillaume Lessard / iD01t Productions",
+  "certification": {
+    "all_sidecars_verified": true,
+    "claim": "All algebraic contracts Hc=s verified on this hardware with live PyPI wheel qector-decoder-v3==1.0.0. No LER/threshold/wall-clock claims. GPU tests host-skipped (CUDA unavailable) per documented release policy.",
+    "exit_code": 0,
+    "master_cert_name": "certified_master_proof.json",
+    "master_cert_sha256": "697f5f2a2daa75874f4a99fca5cb24e87414fbe40e9297a155457b2232154b2f",
+    "provenance_sha256": "e41207edfca67226e0ae205476690f518ffb4d3d34cda2b156ace796dd7100d9"
+  },
+  "doi": "https://doi.org/10.5281/zenodo.21941046",
+  "generated_at_utc": "2026-09-01T17:29:32.626609+00:00",
+  "hardware": {
+    "architecture": "64bit",
+    "captured_at_utc": "2026-09-01T17:29:32.626609+00:00",
+    "cpu_model": "AMD64 Family 22 Model 48 Stepping 1, AuthenticAMD",
+    "executable_name": "python.exe",
+    "git_commit": "cea006432239835c52fd29960131a70d0bff4477",
+    "hardware": {
+      "cuda_available": false,
+      "opencl_available": false
+    },
+    "iut": {
+      "distribution_match": true,
+      "distribution_version": "1.0.0",
+      "extension_name": "qector_decoder_v3.cp312-win_amd64.pyd",
+      "extension_sha256": "f2b4c60c5b96d2c764afe69c2b5a55c87026fe83e742ec025382d927c1b9ecb7",
+      "importable": true,
+      "observed_version": "1.0.0",
+      "package": "qector-decoder-v3",
+      "pinned_version": "1.0.0"
+    },
+    "machine": "AMD64",
+    "numpy": "2.2.6",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "proof_seed": 20260829,
+    "python": "3.12.0",
+    "python_implementation": "CPython",
+    "release": "11",
+    "system": "Windows"
+  },
+  "host_details": {
+    "cpu_model": "AMD64 Family 22 Model 48 Stepping 1, AuthenticAMD",
+    "machine": "AMD64",
+    "numpy": "2.2.6",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "python": "3.12.0",
+    "stim": "1.16.0",
+    "system": "Windows"
+  },
+  "identity": {
+    "author": "Guillaume Lessard / iD01t Productions",
+    "company": "iD01t Productions",
+    "contact": "admin@qector.store",
+    "doi": "https://doi.org/10.5281/zenodo.21941046",
+    "doi_short": "10.5281/zenodo.21941046",
+    "iut_package": "qector-decoder-v3",
+    "iut_pinned_version": "1.0.0",
+    "license": "Source-available (PolyForm Noncommercial 1.0.0)",
+    "manual_canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "manual_filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "orcid": "0009-0000-3465-3753",
+    "suite": "qector-proof-suite",
+    "suite_version": "1.2.1",
+    "website": "https://www.qector.store"
+  },
+  "license": "Source-available (PolyForm Noncommercial 1.0.0)",
+  "manual": {
+    "bytes": 2206237,
+    "canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "observed_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc"
+  },
+  "orcid": "0009-0000-3465-3753",
+  "schema": "qector-hardware-certification-v1",
+  "suite": "qector-proof-suite",
+  "suite_version": "1.2.1",
+  "test_results": {
+    "layer_coverage": {
+      "classes_run": 1,
+      "failed": 0,
+      "label": "coverage upgrades (T27)",
+      "passed": 15,
+      "skipped": 0,
+      "tests_run": 15,
+      "total_classes": 1
+    },
+    "layer_v1_1_claim_classes": {
+      "classes_run": 10,
+      "failed": 0,
+      "label": "v1.1 claim classes (T17..T26)",
+      "passed": 37,
+      "skipped": 0,
+      "tests_run": 37,
+      "total_classes": 10
+    },
+    "layer_v1_theorems": {
+      "classes_run": 16,
+      "failed": 0,
+      "label": "v1.0 theorems (T1..T16)",
+      "passed": 59,
+      "skipped": 11,
+      "tests_run": 59,
+      "total_classes": 16
+    },
+    "math_proofs": {
+      "iut_available": true,
+      "iut_checks_failed": 0,
+      "iut_checks_passed": 10,
+      "iut_checks_run": 10,
+      "math_proofs_failed": 0,
+      "math_proofs_passed": 30,
+      "math_proofs_run": 30
+    },
+    "total": {
+      "failed": 0,
+      "passed": 111,
+      "skipped": 11,
+      "tests_run": 111
+    }
+  },
+  "wheel": {
+    "distribution_match": true,
+    "extension_sha256": "f2b4c60c5b96d2c764afe69c2b5a55c87026fe83e742ec025382d927c1b9ecb7",
+    "package": "qector-decoder-v3",
+    "version": "1.0.0"
+  }
+}

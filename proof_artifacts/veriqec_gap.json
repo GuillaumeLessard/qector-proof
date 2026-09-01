@@ -1,0 +1,20 @@
+{
+  "overlap": [
+    "Hc=s faithfulness on Steane/rep/ring families (Theorem 1 vs Veri-QEC full verification)",
+    "Pauli-error reduction to SMT (Veri-QEC) mirrors our z3/cvc5 oracles"
+  ],
+  "pytest_covers_not_veriqec": [
+    "Live wheel bit-identity across Batch/CUDA/OpenCL (Theorem 16, T22)",
+    "SparseBlossom near-optimality fraction 0.99 on audited small codes (T18)",
+    "DEM collapse recalibration and Stim round-trip (T19, B4)",
+    "HybridCascade fallback chain and routing guard (T21, T14)",
+    "Thread bit-identity and Streaming telescope (C9, B7)",
+    "Manual SHA-256 and sidecar integrity gates (C7, C10)"
+  ],
+  "veriqec_covers_not_pytest": [
+    "Hoare-logic proof of decoder program logic (CoqQ ~4700 LOC) \u2014 pytest checks I/O not program steps",
+    "Symbolic stabilizer assertions with Pauli error reduction to classical SMT",
+    "Full/partial verification modes with quantifier reasoning (\u2200 error weight\u2264t)",
+    "Verified compilation of fv_syndrome extraction circuits (not applicable to QECTOR hypergraph path)"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "coqq_note": {
+    "paper": "Veri-QEC verified program logic ~4700 LOC on CoqQ",
+    "quantumLib": "Coq quantum library alternative to CoqQ; CoqQ preferred for Veri-QEC compatibility",
+    "reuse": "QECTOR imports CoqQ lemmas for stabilizer reasoning; Veri-QEC triples adapted for our decoder post-condition Hc=s"
+  },
+  "effort": {
+    "blossom_in_coq": "High \u2014 full blossom not in CoqQ; use Isabelle HOL library instead",
+    "coset_in_coq": "Low \u2014 linear algebra lemmas exist in CoqQ Matrix library",
+    "dual_slack_in_coq": "Low \u2014 1 lemma (lra) + forest invariant scaffolding ~200 LOC",
+    "loc_estimate": "~4700 Veri-QEC logic + ~500 QECTOR adaptation",
+    "recommendation": "Restate coset/dual lemmas in Coq for cross-check, but keep blossom correctness in Isabelle per TODO"
+  },
+  "hash": "a6353f551ebd1d7852f21f4012c6e7df453f1baf843225ef66cd197d30c63f64",
+  "proof_artifact": {
+    "bridge_file": "proof_artifacts\\coq_bridge.json",
+    "compilation_status": "compiled",
+    "compiled_artifact": "formal_verification\\coq\\QectorCoq.vo",
+    "compiled_sha256": "ce8e4374d0bb104308a5a6e2e71e5d7a9819031e1096d9f8450108e1bdbfe675",
+    "key": "coq",
+    "note": "Source-only hash is sufficient for D1 discipline.  Compiled-artefact hash is required for D2; absent here means the interactive proof toolchain (lean / coqc / isabelle) has not been run against this workspace.",
+    "pending_compile": false,
+    "source_file": "formal_verification\\coq\\QectorCoq.v",
+    "source_sha256": "f7aa44ec70ed6563ccbe74000737683fa5335ffb8774665de5e754a6710981bf"
+  },
+  "proof_artifact_schema": "qector-proof-artifact-v1"
+}

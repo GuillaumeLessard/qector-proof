@@ -1,0 +1,658 @@
+{
+  "author": "Guillaume Lessard / iD01t Productions",
+  "doi": "https://doi.org/10.5281/zenodo.21941046",
+  "generated_at_utc": "2026-09-01T17:29:30.746987+00:00",
+  "identity": {
+    "author": "Guillaume Lessard / iD01t Productions",
+    "company": "iD01t Productions",
+    "contact": "admin@qector.store",
+    "doi": "https://doi.org/10.5281/zenodo.21941046",
+    "doi_short": "10.5281/zenodo.21941046",
+    "iut_package": "qector-decoder-v3",
+    "iut_pinned_version": "1.0.0",
+    "license": "Source-available (PolyForm Noncommercial 1.0.0)",
+    "manual_canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "manual_filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "orcid": "0009-0000-3465-3753",
+    "suite": "qector-proof-suite",
+    "suite_version": "1.2.1",
+    "website": "https://www.qector.store"
+  },
+  "iut": {
+    "observed_version": "1.0.0",
+    "package": "qector-decoder-v3",
+    "pinned_version": "1.0.0"
+  },
+  "license": "Source-available (PolyForm Noncommercial 1.0.0)",
+  "orcid": "0009-0000-3465-3753",
+  "proof_seed": 20260829,
+  "schema": "qector-combined-cert-v1",
+  "suite": "qector-proof-suite",
+  "suite_version": "1.2.1",
+  "summary": {
+    "classes_run": 16,
+    "failed": 0,
+    "label": "v1.0 theorems (T1..T16)",
+    "passed": 59,
+    "skipped": 11,
+    "tests_run": 59,
+    "total_classes": 16
+  },
+  "theorems": [
+    {
+      "claim_boundary": "",
+      "claim_class": "",
+      "claim_number": 1,
+      "claim_title": "Syndrome faithfulness and correction validity",
+      "iut": {
+        "observed_version": "1.0.0"
+      },
+      "manual_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+      "results": [
+        {
+          "note": "Ran Theorem 1 across 7 graphlike families and 7 decoder families; 252 single-error syndromes tested.",
+          "passed": true,
+          "test": "test_T1_01_universal_Hc_eq_s_graphlike_families"
+        },
+        {
+          "note": "Zero syndrome on ring(5): Blossom returned a vector in ker(H).",
+          "passed": true,
+          "test": "test_T1_02_Hc_eq_s_zero_syndrome"
+        },
+        {
+          "note": "Converse: H c = s => c + e in ker(H), Appendix E.1 worked example (Steane [[7,1,3]] e=[0,0,0,0,0,1,0]).",
+          "passed": true,
+          "test": "test_T1_03_converse_round_trip_steane"
+        },
+        {
+          "note": "Corollary 1.1: H c = s on every reachable single-error syndrome of rep(5), and zero-syndrome correction is in ker(H).",
+          "passed": true,
+          "test": "test_T1_04_degeneracy_coset_validity"
+        },
+        {
+          "note": "Contract (section 4): every decoder returns length-n corrections for rep(5) over all 5 single-error syndromes.",
+          "passed": true,
+          "test": "test_T1_05_correction_length_contract"
+        }
+      ],
+      "summary": {
+        "failed": 0,
+        "passed": 5,
+        "success": true,
+        "tests_run": 5
+      },
+      "theorem_number": 1,
+      "theorem_title": "Syndrome faithfulness and correction validity"
+    },
+    {
+      "claim_boundary": "",
+      "claim_class": "",
+      "claim_number": 2,
+      "claim_title": "The logical error criterion",
+      "iut": {
+        "observed_version": "1.0.0"
+      },
+      "manual_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+      "results": [
+        {
+          "note": "im(H^T) is a subset of ker(H) verified for Steane Hx (rank 3, 3 cross-pairs).",
+          "passed": true,
+          "test": "test_T2_01_imHT_in_kerH"
+        },
+        {
+          "note": "Steane Z_L = [1,1,1,0,0,0,0] in ker(Hx) \\\\ im(Hx^T); Theorem 2 second clause witnessed.",
+          "passed": true,
+          "test": "test_T2_02_logical_operator_witness_in_ker_not_im"
+        },
+        {
+          "note": "im(H^T) reconstruction by Gaussian elimination matches RREF(Hx); the row-space reconstruction is correct.",
+          "passed": true,
+          "test": "test_T2_03_imHT_basis_is_row_space"
+        },
+        {
+          "note": "Forward direction: explicit stabilizer-shift correction satisfies Theorem 2 (H c = s and no logical flip).",
+          "passed": true,
+          "test": "test_T2_04_stabilizer_correction_is_logically_correct"
+        },
+        {
+          "note": "UF on graphlike rep(3) (no logical qubits); Theorem 2 reduces to H c = s.",
+          "passed": true,
+          "test": "test_T2_05_uf_faithful_on_graphlike_steane_alternative"
+        }
+      ],
+      "summary": {
+        "failed": 0,
+        "passed": 5,
+        "success": true,
+        "tests_run": 5
+      },
+      "theorem_number": 2,
+      "theorem_title": "The logical error criterion"
+    },
+    {
+      "claim_boundary": "",
+      "claim_class": "",
+      "claim_number": 3,
+      "claim_title": "Path-flipping syndrome faithfulness of MWPM",
+      "iut": {
+        "observed_version": "1.0.0"
+      },
+      "manual_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+      "results": [
+        {
+          "note": "Theorem 3: H c = s on every reachable single-error syndrome of ring(5) and ring(7).",
+          "passed": true,
+          "test": "test_T3_01_blossom_Hc_eq_s_small_codes"
+        },
+        {
+          "note": "2-defect syndrome on ring(6) (defects at [0, 1]): Blossom returned a faithful correction.",
+          "passed": true,
+          "test": "test_T3_02_blossom_two_defect_syndrome"
+        },
+        {
+          "note": "Theorem 3 degeneracy: short-arc and long-arc corrections for the section 5.4 worked example are coset-equal; symmetric difference is the all-ones boundary cycle in ker(H).",
+          "passed": true,
+          "test": "test_T3_03_degeneracy_coset_equality_via_constructed_corrections"
+        },
+        {
+          "note": "Single-defect syndrome on rep(3): Blossom returned the weight-1 minimum-weight boundary path (Theorem 3).",
+          "passed": true,
+          "test": "test_T3_04_minimum_weight_boundary_path"
+        }
+      ],
+      "summary": {
+        "failed": 0,
+        "passed": 4,
+        "success": true,
+        "tests_run": 4
+      },
+      "theorem_number": 3,
+      "theorem_title": "Path-flipping syndrome faithfulness of MWPM"
+    },
+    {
+      "claim_boundary": "",
+      "claim_class": "",
+      "claim_number": 4,
+      "claim_title": "Path-flipping faithfulness of Blossom",
+      "iut": {
+        "observed_version": "1.0.0"
+      },
+      "manual_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+      "results": [
+        {
+          "note": "section 5.4 worked example: ring d=5 syndrome [1,0,1,0,0] -> weight-2 short-arc correction.",
+          "passed": true,
+          "test": "test_T4_01_worked_example_section_5_4"
+        },
+        {
+          "note": "Weighted Blossom (per-edge log((1-p)/p)) preserves Theorem 4 faithfulness on the section 5.4 example.",
+          "passed": true,
+          "test": "test_T4_02_weighted_blossom_preserves_faithfulness"
+        },
+        {
+          "note": "Theorem 4 degeneracy: Blossom and both minimum-weight alternatives (short arc and long arc) are coset-equal on the section 5.4 example.",
+          "passed": true,
+          "test": "test_T4_03_degeneracy_same_coset"
+        },
+        {
+          "note": "Theorem 4: single-defect syndrome on rep(3) -> weight-1 boundary-path correction.",
+          "passed": true,
+          "test": "test_T4_04_single_defect_uses_boundary_path"
+        }
+      ],
+      "summary": {
+        "failed": 0,
+        "passed": 4,
+        "success": true,
+        "tests_run": 4
+      },
+      "theorem_number": 4,
+      "theorem_title": "Path-flipping faithfulness of Blossom"
+    },
+    {
+      "claim_boundary": "",
+      "claim_class": "",
+      "claim_number": 5,
+      "claim_title": "Region growth invariant (dual feasibility)",
+      "iut": {
+        "observed_version": "1.0.0"
+      },
+      "manual_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+      "results": [
+        {
+          "note": "Theorem 5/7 observable: SparseBlossomDecoder faithful on 17 single-error syndromes across the test families.",
+          "passed": true,
+          "test": "test_T5_01_sparse_blossom_faithful_on_all_families"
+        },
+        {
+          "note": "Two independent SparseBlossom instances on ring(7) produce byte-identical corrections for every syndrome.",
+          "passed": true,
+          "test": "test_T5_02_sparse_blossom_deterministic_across_runs"
+        },
+        {
+          "note": "Repeated invocations of the same SparseBlossom decoder on the section 5.4 example return the same correction 20/20.",
+          "passed": true,
+          "test": "test_T5_03_sparse_blossom_repeated_invariance"
+        }
+      ],
+      "summary": {
+        "failed": 0,
+        "passed": 3,
+        "success": true,
+        "tests_run": 3
+      },
+      "theorem_number": 5,
+      "theorem_title": "Region growth invariant (dual feasibility)"
+    },
+    {
+      "claim_boundary": "",
+      "claim_class": "",
+      "claim_number": 6,
+      "claim_title": "Tight-edge restriction and complexity",
+      "iut": {
+        "observed_version": "1.0.0"
+      },
+      "manual_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+      "results": [
+        {
+          "note": "Sparse and dense Blossom are coset-equal on ring(5), ring(7), ring(9) for every single-error syndrome.",
+          "passed": true,
+          "test": "test_T6_01_sparse_matches_blossom_on_ring_codes"
+        },
+        {
+          "note": "SparseBlossom terminates on every single-error syndrome of ring(5); complexity bound is exercised without a measured claim.",
+          "passed": true,
+          "test": "test_T6_02_complexity_observable_termination"
+        },
+        {
+          "note": "Theorem 6: SparseBlossom on a single-defect syndrome produces the weight-1 minimum-weight boundary path.",
+          "passed": true,
+          "test": "test_T6_03_event_queue_covers_optimal_edges"
+        }
+      ],
+      "summary": {
+        "failed": 0,
+        "passed": 3,
+        "success": true,
+        "tests_run": 3
+      },
+      "theorem_number": 6,
+      "theorem_title": "Tight-edge restriction and complexity"
+    },
+    {
+      "claim_boundary": "",
+      "claim_class": "",
+      "claim_number": 7,
+      "claim_title": "Correctness of the sparse algorithm",
+      "iut": {
+        "observed_version": "1.0.0"
+      },
+      "manual_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+      "results": [
+        {
+          "note": "Theorem 7 faithfulness on 24 single-error syndromes across 5 graphlike families.",
+          "passed": true,
+          "test": "test_T7_01_sparse_faithful_on_all_reachable_syndromes"
+        },
+        {
+          "note": "Theorem 7: sparse and dense Blossom are coset-equal on ring(5) and ring(7) for every single-error syndrome.",
+          "passed": true,
+          "test": "test_T7_02_sparse_matches_blossom_on_small_codes"
+        },
+        {
+          "note": "section 6.6 near-optimality: sparse correction weight <= dense correction weight on ring(7) for every single-error syndrome.",
+          "passed": true,
+          "test": "test_T7_03_sparse_does_not_exceed_dense_weight"
+        }
+      ],
+      "summary": {
+        "failed": 0,
+        "passed": 3,
+        "success": true,
+        "tests_run": 3
+      },
+      "theorem_number": 7,
+      "theorem_title": "Correctness of the sparse algorithm"
+    },
+    {
+      "claim_boundary": "",
+      "claim_class": "",
+      "claim_number": 8,
+      "claim_title": "Cluster parity algebra",
+      "iut": {
+        "observed_version": "1.0.0"
+      },
+      "manual_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+      "results": [
+        {
+          "note": "section 7.5: UF on rep(5) for the four worked-example syndromes.",
+          "passed": true,
+          "test": "test_T8_01_uf_faithful_on_repetition_d5"
+        },
+        {
+          "note": "UF faithfulness on every reachable single-error syndrome of rep(5), rep(7), ring(5), ring(7).",
+          "passed": true,
+          "test": "test_T8_02_uf_faithful_on_all_graphlike_families"
+        },
+        {
+          "note": "Zero-syndrome correction on rep(5) is in ker(H).",
+          "passed": true,
+          "test": "test_T8_03_zero_syndrome_returns_ker_H_vector"
+        },
+        {
+          "note": "UF and FastUF are coset-equal on ring(5) for every single-error syndrome (bit-identity, same algorithm).",
+          "passed": true,
+          "test": "test_T8_04_fast_uf_matches_uf"
+        }
+      ],
+      "summary": {
+        "failed": 0,
+        "passed": 4,
+        "success": true,
+        "tests_run": 4
+      },
+      "theorem_number": 8,
+      "theorem_title": "Cluster parity algebra"
+    },
+    {
+      "claim_boundary": "",
+      "claim_class": "",
+      "claim_number": 9,
+      "claim_title": "Peeling produces a faithful correction",
+      "iut": {
+        "observed_version": "1.0.0"
+      },
+      "manual_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+      "results": [
+        {
+          "note": "section 7.5: peeling on rep(5) for the four worked syndromes.",
+          "passed": true,
+          "test": "test_T9_01_peeling_faithful_on_repetition_d5_worked_example"
+        },
+        {
+          "note": "Peeling on every reachable single-error syndrome of rep(7), ring(5), ring(7).",
+          "passed": true,
+          "test": "test_T9_02_peeling_faithful_on_all_single_error_syndromes"
+        },
+        {
+          "note": "FastUnionFindDecoder peeling on section 7.5 syndromes.",
+          "passed": true,
+          "test": "test_T9_03_fast_uf_also_peels"
+        },
+        {
+          "note": "Two independent UnionFindDecoder instances on ring(5) produce coset-equal corrections (peeling is construction-order independent).",
+          "passed": true,
+          "test": "test_T9_04_uf_deterministic_across_instances"
+        }
+      ],
+      "summary": {
+        "failed": 0,
+        "passed": 4,
+        "success": true,
+        "tests_run": 4
+      },
+      "theorem_number": 9,
+      "theorem_title": "Peeling produces a faithful correction"
+    },
+    {
+      "claim_boundary": "",
+      "claim_class": "",
+      "claim_number": 10,
+      "claim_title": "UF linear work and zero allocation",
+      "iut": {
+        "observed_version": "1.0.0"
+      },
+      "manual_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+      "results": [
+        {
+          "note": "UF terminates on rep(5), rep(11), rep(21), rep(51); amortized linear bound exercised without a measured claim.",
+          "passed": true,
+          "test": "test_T10_01_termination_on_all_distances"
+        },
+        {
+          "note": "UF on rep(5) single-defect syndrome: 10 invocations, all produce weight-1 corrections in the same syndrome coset.",
+          "passed": true,
+          "test": "test_T10_02_uf_deterministic_across_repeated_invocations"
+        },
+        {
+          "note": "UF correction size is constant = n_qubits on every reachable single-error syndrome of rep(5).",
+          "passed": true,
+          "test": "test_T10_03_correction_size_constant"
+        },
+        {
+          "note": "Batch UF decoding on 7 independent single-error syndromes of rep(7): every result is faithful.",
+          "passed": true,
+          "test": "test_T10_04_batch_of_independent_syndromes"
+        }
+      ],
+      "summary": {
+        "failed": 0,
+        "passed": 4,
+        "success": true,
+        "tests_run": 4
+      },
+      "theorem_number": 10,
+      "theorem_title": "UF linear work and zero allocation"
+    },
+    {
+      "claim_boundary": "",
+      "claim_class": "",
+      "claim_number": 11,
+      "claim_title": "OSD residual solve faithfulness",
+      "iut": {
+        "observed_version": "1.0.0"
+      },
+      "manual_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+      "results": [
+        {
+          "note": "section 8.5 worked example: OSD residual on H=[[1,1,0],[0,1,1]] s=[1,0] -> faithful correction.",
+          "passed": true,
+          "test": "test_T11_01_worked_example_section_8_5"
+        },
+        {
+          "note": "BpOsdDecoder on Steane Hx with osd_order in {0,1,2}: faithful on every single-qubit error.",
+          "passed": true,
+          "test": "test_T11_02_osd_faithful_on_steane"
+        },
+        {
+          "note": "section 8.4 hypergraph: every weight-1 syndrome decodes to a weight <= 4 faithful correction (OSD-0).",
+          "passed": true,
+          "test": "test_T11_03_weight1_hypergraph_section_8_4"
+        },
+        {
+          "note": "LLR independence verified on the section 8.4 hypergraph: two BpOsd decoders with priors p=0.5 and p=0.001 are both syndrome-faithful on every weight-1 error (12/12 syndromes).",
+          "passed": true,
+          "test": "test_T11_04_llr_independence_algebraic_guarantee"
+        }
+      ],
+      "summary": {
+        "failed": 0,
+        "passed": 4,
+        "success": true,
+        "tests_run": 4
+      },
+      "theorem_number": 11,
+      "theorem_title": "OSD residual solve faithfulness"
+    },
+    {
+      "claim_boundary": "",
+      "claim_class": "",
+      "claim_number": 12,
+      "claim_title": "Ambiguity cluster direct-sum decomposition",
+      "iut": {
+        "observed_version": "1.0.0"
+      },
+      "manual_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+      "results": [
+        {
+          "note": "Theorem 12: ker(H) = ker(H_1) direct-sum ker(H_2) on the disjoint rep(5)+rep(5) fixture; both boundary cycles lift to vectors in ker(H).",
+          "passed": true,
+          "test": "test_T12_01_component_decomposition_ker_identity"
+        },
+        {
+          "note": "Theorem 12 (operational): global Blossom and XOR of per-component Blossom are both syndrome-faithful on all 10 single-error syndromes of disjoint rep(5)+rep(5).",
+          "passed": true,
+          "test": "test_T12_02_global_decode_equals_xor_of_component_decodes"
+        },
+        {
+          "note": "Theorem 12: im(H) = im(H_1) direct-sum im(H_2); syndrome support respects the Tanner-component partition.",
+          "passed": true,
+          "test": "test_T12_03_syndrome_space_decomposes"
+        },
+        {
+          "note": "Theorem 12: AmbiguityClusterDecoder respects the Tanner decomposition; component-localised syndrome produces a component-localised correction.",
+          "passed": true,
+          "test": "test_T12_04_ambiguity_cluster_decoder_decodes_components"
+        }
+      ],
+      "summary": {
+        "failed": 0,
+        "passed": 4,
+        "success": true,
+        "tests_run": 4
+      },
+      "theorem_number": 12,
+      "theorem_title": "Ambiguity cluster direct-sum decomposition"
+    },
+    {
+      "claim_boundary": "",
+      "claim_class": "",
+      "claim_number": 13,
+      "claim_title": "Space-time lifting and projection property",
+      "iut": {
+        "observed_version": "1.0.0"
+      },
+      "manual_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+      "results": [
+        {
+          "note": "Theorem 13: SpaceTimeDecoder streaming contract holds on the 4-check, 3-round ring fixture; decode_history returns a length-n_qubits correction and the round buffer accumulates every fed round.",
+          "passed": true,
+          "test": "test_T13_01_lifted_decoder_faithful_on_spatial_syndrome"
+        },
+        {
+          "note": "Theorem 13: persistent data error across all rounds does not trigger the single-round fallback; history buffer accumulates and decode_history returns a spatial correction.",
+          "passed": true,
+          "test": "test_T13_02_persistent_data_error_decodes"
+        },
+        {
+          "note": "Theorem 13: projection parity of decode_history equals XOR of input round syndromes on a 2-check, 2-round fixture.",
+          "passed": true,
+          "test": "test_T13_03_projection_property"
+        }
+      ],
+      "summary": {
+        "failed": 0,
+        "passed": 3,
+        "success": true,
+        "tests_run": 3
+      },
+      "theorem_number": 13,
+      "theorem_title": "Space-time lifting and projection property"
+    },
+    {
+      "claim_boundary": "",
+      "claim_class": "",
+      "claim_number": 14,
+      "claim_title": "Routing guard admissibility",
+      "iut": {
+        "observed_version": "1.0.0"
+      },
+      "manual_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+      "results": [
+        {
+          "note": "Theorem 14: Union-Find behaviour on a non-graphlike code is well-defined (no crash, no undefined syndrome); the structural guard is enforced at the router level.",
+          "passed": true,
+          "test": "test_T14_01_graphlike_decoders_warn_or_fail_on_hypergraph"
+        },
+        {
+          "note": "Theorem 14: BpOsdDecoder admits the hypergraph fixture and is syndrome-faithful on all 6 weight-1 errors.",
+          "passed": true,
+          "test": "test_T14_02_bposd_accepts_hypergraph_and_decodes"
+        },
+        {
+          "note": "Theorem 14: AutoDecoder and NativeAutoDecoder route Steane through the graphlike matching path; H c = s holds on all 7 single-qubit errors.",
+          "passed": true,
+          "test": "test_T14_03_auto_and_native_auto_route"
+        },
+        {
+          "note": "Theorem 14 (B2): UnionFindDecoder and FastUnionFindDecoder raise ValueError on a degree-3 hypergraph. HybridCascadeDecoder outcome: cascade-fallback correction_len=4.",
+          "passed": true,
+          "test": "test_T14_04_uf_family_positive_rejection_on_hypergraph"
+        }
+      ],
+      "summary": {
+        "failed": 0,
+        "passed": 4,
+        "success": true,
+        "tests_run": 4
+      },
+      "theorem_number": 14,
+      "theorem_title": "Routing guard admissibility"
+    },
+    {
+      "claim_boundary": "",
+      "claim_class": "",
+      "claim_number": 15,
+      "claim_title": "Two-stage CSS faithfulness",
+      "iut": {
+        "observed_version": "1.0.0"
+      },
+      "manual_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+      "results": [
+        {
+          "note": "Theorem 15 (Appendix E.4): X and Z sectors of the CSS rep(3) code are both syndrome-faithful on every single-qubit error (3 syndromes x 2 sectors = 6 checks).",
+          "passed": true,
+          "test": "test_T15_01_worked_example_E4_rep3"
+        },
+        {
+          "note": "Theorem 15 (commutation): Steane H_x H_z^T = 0 (mod 2); the CSS code premise is satisfied on the canonical fixture.",
+          "passed": true,
+          "test": "test_T15_02_Hx_HzT_commutation"
+        },
+        {
+          "note": "Theorem 15: TwoStageDecoder produces a per-sector faithful correction on every single-qubit error of the CSS rep(3) fixture (X and Z sectors both H c = s).",
+          "passed": true,
+          "test": "test_T15_03_two_stage_decoder_per_sector"
+        }
+      ],
+      "summary": {
+        "failed": 0,
+        "passed": 3,
+        "success": true,
+        "tests_run": 3
+      },
+      "theorem_number": 15,
+      "theorem_title": "Two-stage CSS faithfulness"
+    },
+    {
+      "claim_boundary": "",
+      "claim_class": "",
+      "claim_number": 16,
+      "claim_title": "Bit identity and batch determinism",
+      "iut": {
+        "observed_version": "1.0.0"
+      },
+      "manual_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+      "results": [
+        {
+          "note": "Theorem 16: BatchDecoder is coset-equal to single-shot UnionFindDecoder on all 5 shots; every row is syndrome-faithful.",
+          "passed": true,
+          "test": "test_T16_01_batch_decoder_bit_identical_to_singleshot"
+        },
+        {
+          "note": "Theorem 16 (determinism): two consecutive batch decodes on the same input are byte-identical for every shot.",
+          "passed": true,
+          "test": "test_T16_02_batch_decoder_deterministic_across_invocations"
+        }
+      ],
+      "summary": {
+        "failed": 0,
+        "passed": 2,
+        "success": true,
+        "tests_run": 2
+      },
+      "theorem_number": 16,
+      "theorem_title": "Bit identity and batch determinism"
+    }
+  ]
+}

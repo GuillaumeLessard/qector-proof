@@ -1,0 +1,170 @@
+{
+  "author": "Guillaume Lessard / iD01t Productions",
+  "claim_boundary": "Table 19.1 last row and Chapter 20: algebraic faithfulness (H c = s) only. No published LER figure, p_th estimate, timing comparison, or cross-model mix.",
+  "claim_class": "Master-suite coverage (algebraic only)",
+  "doi": "https://doi.org/10.5281/zenodo.21941046",
+  "environment": {
+    "architecture": "64bit",
+    "captured_at_utc": "2026-09-01T17:29:29.904599+00:00",
+    "cpu_model": "AMD64 Family 22 Model 48 Stepping 1, AuthenticAMD",
+    "executable_name": "python.exe",
+    "git_commit": "cea006432239835c52fd29960131a70d0bff4477",
+    "hardware": {
+      "cuda_available": false,
+      "opencl_available": false
+    },
+    "iut": {
+      "distribution_match": true,
+      "distribution_version": "1.0.0",
+      "extension_name": "qector_decoder_v3.cp312-win_amd64.pyd",
+      "extension_sha256": "f2b4c60c5b96d2c764afe69c2b5a55c87026fe83e742ec025382d927c1b9ecb7",
+      "importable": true,
+      "observed_version": "1.0.0",
+      "package": "qector-decoder-v3",
+      "pinned_version": "1.0.0"
+    },
+    "machine": "AMD64",
+    "numpy": "2.2.6",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "proof_seed": 20260829,
+    "python": "3.12.0",
+    "python_implementation": "CPython",
+    "release": "11",
+    "system": "Windows"
+  },
+  "finished_at": "2026-09-01T17:29:30.734980+00:00",
+  "generated_at_utc": "2026-09-01T17:29:30.734980+00:00",
+  "identity": {
+    "author": "Guillaume Lessard / iD01t Productions",
+    "company": "iD01t Productions",
+    "contact": "admin@qector.store",
+    "doi": "https://doi.org/10.5281/zenodo.21941046",
+    "doi_short": "10.5281/zenodo.21941046",
+    "iut_package": "qector-decoder-v3",
+    "iut_pinned_version": "1.0.0",
+    "license": "Source-available (PolyForm Noncommercial 1.0.0)",
+    "manual_canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "manual_filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "orcid": "0009-0000-3465-3753",
+    "suite": "qector-proof-suite",
+    "suite_version": "1.2.1",
+    "website": "https://www.qector.store"
+  },
+  "iut": {
+    "observed_version": "1.0.0",
+    "package": "qector-decoder-v3",
+    "pinned_version": "1.0.0",
+    "version_match": true
+  },
+  "license": "Source-available (PolyForm Noncommercial 1.0.0)",
+  "manual": {
+    "canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "observed_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc"
+  },
+  "orcid": "0009-0000-3465-3753",
+  "proof_seed": 20260829,
+  "reference_manual": {
+    "advertised_zenodo_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "drift_from_canonical": false,
+    "filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "observed_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "present": true
+  },
+  "results": [
+    {
+      "note": "B1: Blossom dual slack >=0, tight-edge inclusion, forest invariants (manual \u00a76.2 eq 14) verified on ring-5.",
+      "passed": true,
+      "test": "test_B1_full_blossom_dual_feasibility_and_tree_invariants"
+    },
+    {
+      "note": "B2: Frozen Stim DEM golden set (5 circuits, 8 syndromes) verified coset-faithful (Blossom/BpOsd routing).",
+      "passed": true,
+      "test": "test_B2_frozen_stim_dem_golden_set"
+    },
+    {
+      "note": "B3: Large-distance surface codes (d=5, d=7) verified on 30 syndromes across SparseBlossom, Blossom, and FastUnionFind.",
+      "passed": true,
+      "test": "test_B3_large_distance_rotated_and_toric_surface_sampling"
+    },
+    {
+      "note": "B4: BpOsdDecoder faithful on hypergraph H (dense); UnionFindDecoder raises on hypergraph checks.",
+      "passed": true,
+      "test": "test_B4_qldpc_and_hypergraph_bposd_faithfulness_and_uf_refusal"
+    },
+    {
+      "note": "B5: Steane CSS TwoStageDecoder verified per-sector faithful on 7 single-qubit errors; non-CSS error control validated.",
+      "passed": true,
+      "test": "test_B5_exhaustive_steane_css_twostage_and_non_css_control"
+    },
+    {
+      "note": "B6: Multi-round space-time StreamingDecoder verified under measurement and data noise models; telescope XOR identity holds.",
+      "passed": true,
+      "test": "test_B6_multiround_spacetime_streaming_detector_noise_model"
+    },
+    {
+      "note": "B7: AutoDecoder routing matrix validated: graphlike code routed to Blossom/Sparse; hypergraph code routed to BpOsd.",
+      "passed": true,
+      "test": "test_B7_autodecoder_routing_matrix_validation"
+    },
+    {
+      "note": "B8: Automated machine-readable negative wording check passed across all test notes.",
+      "passed": true,
+      "test": "test_B8_automated_machine_readable_negative_wording_check"
+    },
+    {
+      "note": "C1: Pure-Python MWPM path-flip second implementation matches BlossomDecoder coset on ring-5 (weight 2).",
+      "passed": true,
+      "test": "test_C1_pure_python_mwpm_path_flip_comparison"
+    },
+    {
+      "note": "C2: BpOsdDecoder osd_order=0/1 max_iter=30 pinned and faithful (dense H).",
+      "passed": true,
+      "test": "test_C2_osd_order_and_bp_iter_pinning"
+    },
+    {
+      "note": "C3: Peeling algorithm verified faithful across all 7 single-qubit errors on a 7-qubit binary tree Tanner graph.",
+      "passed": true,
+      "test": "test_C3_peeling_correctness_on_tree_tanner_graphs"
+    },
+    {
+      "note": "C4: 7 frozen syndromes verified identical in coset between SparseBlossomDecoder and BlossomDecoder.",
+      "passed": true,
+      "test": "test_C4_sparse_vs_blossom_frozen_syndrome_equality"
+    },
+    {
+      "note": "C5: Formal manual equation citations (\u00a75.4 eq 8, \u00a76.2 eq 12, \u00a77.2 eq 17, \u00a78.3 eq 22, \u00a714.1 eq 31) linked in artifact records.",
+      "passed": true,
+      "test": "test_C5_formal_manual_equation_citations"
+    },
+    {
+      "note": "C6: Steane code rank=3, ker_dim=4, im_dim=3 auto-computed and cross-checked via GF(2) Gaussian elimination.",
+      "passed": true,
+      "test": "test_C6_rank_ker_im_dimension_crosscheck"
+    },
+    {
+      "note": "C9: BatchDecoder bit-identical across 4 threads and vs single-shot UF (4 syndromes, manual \u00a713.2).",
+      "passed": true,
+      "test": "test_C9_thread_bit_identity_batch_and_streaming"
+    }
+  ],
+  "schema": "qector-claim-cert-v1.1",
+  "started_at": "2026-09-01T17:29:29.476515+00:00",
+  "suite": "qector-proof-suite",
+  "suite_version": "1.2.1",
+  "summary": {
+    "failed": 0,
+    "passed": 15,
+    "success": true,
+    "tests_run": 15
+  },
+  "theorem": {
+    "decoder_family": "BlossomDecoder, SparseBlossomDecoder, UnionFindDecoder, TwoStageDecoder, StreamingDecoder, BatchDecoder, ColourCodeDecoder, BpOsdDecoder",
+    "evidence_anchor": "Reference Manual v1.0.0 sections 6, 10, 12, 14, Table 19.1, Chapter 20 limitations.",
+    "manual_section": "\u00a76.2\u20136.6 / \u00a710 / \u00a712 / \u00a714 / Table 19.1 / Ch. 20",
+    "number": 27,
+    "statement": "Master-suite coverage upgrades: executable sparse dual invariants, Stim DEM round-trip, large-distance surface faithfulness, Steane CSS plus a non-CSS negative control, streaming measurement-glitch telescope, golden vectors, thread bit-identity, and a negative wording gate. Algebraic faithfulness only; no published LER figure, p_th estimate, or timing comparison.",
+    "title": "Master-suite coverage upgrades"
+  }
+}

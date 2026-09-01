@@ -1,0 +1,110 @@
+{
+  "author": "Guillaume Lessard / iD01t Productions",
+  "claim_boundary": "Theorem statement per Reference Manual section header",
+  "claim_class": "",
+  "doi": "https://doi.org/10.5281/zenodo.21941046",
+  "environment": {
+    "architecture": "64bit",
+    "captured_at_utc": "2026-09-01T17:29:17.227848+00:00",
+    "cpu_model": "AMD64 Family 22 Model 48 Stepping 1, AuthenticAMD",
+    "executable_name": "python.exe",
+    "git_commit": "cea006432239835c52fd29960131a70d0bff4477",
+    "hardware": {
+      "cuda_available": false,
+      "opencl_available": false
+    },
+    "iut": {
+      "distribution_match": true,
+      "distribution_version": "1.0.0",
+      "extension_name": "qector_decoder_v3.cp312-win_amd64.pyd",
+      "extension_sha256": "f2b4c60c5b96d2c764afe69c2b5a55c87026fe83e742ec025382d927c1b9ecb7",
+      "importable": true,
+      "observed_version": "1.0.0",
+      "package": "qector-decoder-v3",
+      "pinned_version": "1.0.0"
+    },
+    "machine": "AMD64",
+    "numpy": "2.2.6",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "proof_seed": 20260829,
+    "python": "3.12.0",
+    "python_implementation": "CPython",
+    "release": "11",
+    "system": "Windows"
+  },
+  "finished_at": "2026-09-01T17:29:17.541928+00:00",
+  "generated_at_utc": "2026-09-01T17:29:17.541928+00:00",
+  "identity": {
+    "author": "Guillaume Lessard / iD01t Productions",
+    "company": "iD01t Productions",
+    "contact": "admin@qector.store",
+    "doi": "https://doi.org/10.5281/zenodo.21941046",
+    "doi_short": "10.5281/zenodo.21941046",
+    "iut_package": "qector-decoder-v3",
+    "iut_pinned_version": "1.0.0",
+    "license": "Source-available (PolyForm Noncommercial 1.0.0)",
+    "manual_canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "manual_filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "orcid": "0009-0000-3465-3753",
+    "suite": "qector-proof-suite",
+    "suite_version": "1.2.1",
+    "website": "https://www.qector.store"
+  },
+  "iut": {
+    "observed_version": "1.0.0",
+    "package": "qector-decoder-v3",
+    "pinned_version": "1.0.0",
+    "version_match": true
+  },
+  "license": "Source-available (PolyForm Noncommercial 1.0.0)",
+  "manual": {
+    "canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "observed_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc"
+  },
+  "orcid": "0009-0000-3465-3753",
+  "proof_seed": 20260829,
+  "reference_manual": {
+    "advertised_zenodo_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "drift_from_canonical": false,
+    "filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "observed_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "present": true
+  },
+  "results": [
+    {
+      "note": "Theorem 7 faithfulness on 24 single-error syndromes across 5 graphlike families.",
+      "passed": true,
+      "test": "test_T7_01_sparse_faithful_on_all_reachable_syndromes"
+    },
+    {
+      "note": "Theorem 7: sparse and dense Blossom are coset-equal on ring(5) and ring(7) for every single-error syndrome.",
+      "passed": true,
+      "test": "test_T7_02_sparse_matches_blossom_on_small_codes"
+    },
+    {
+      "note": "section 6.6 near-optimality: sparse correction weight <= dense correction weight on ring(7) for every single-error syndrome.",
+      "passed": true,
+      "test": "test_T7_03_sparse_does_not_exceed_dense_weight"
+    }
+  ],
+  "schema": "qector-theorem-cert-v1",
+  "started_at": "2026-09-01T17:29:16.502409+00:00",
+  "suite": "qector-proof-suite",
+  "suite_version": "1.2.1",
+  "summary": {
+    "failed": 0,
+    "passed": 3,
+    "success": true,
+    "tests_run": 3
+  },
+  "theorem": {
+    "decoder_family": "SparseBlossomDecoder",
+    "evidence_anchor": "section 6.6 (Theorem 7 + scope note); Table 19.1 (test_sparse_blossom_faithfulness.py)",
+    "manual_section": "6.6",
+    "number": 7,
+    "statement": "The event-driven algorithm with states {Growing, Frozen, Shrinking} and the collision rule returns a minimum-weight perfect matching on K_D. Scope: SparseBlossomDecoder is syndrome-faithful and near-optimal on the tested families; the implementation falls back to the exact solver when a sparse solve is detected unfaithful or incomplete.",
+    "title": "Correctness of the sparse algorithm"
+  }
+}

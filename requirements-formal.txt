@@ -21,4 +21,7 @@ cvc5>=1.1,<2.0
 provably>=0.2,<1.0
 # symproof 0.1.0 via Git (audited commit, BlockScience/sympy-proof)
 # Pinned to commit 2244e0d34a0b1588993abe91d5ba1aac5975ad6e (see pip install git+https...)
-symproof @ git+https://github.com/BlockScience/sympy-proof.git@2244e0d34a0b1588993abe91d5ba1aac5975ad6e
+# Upstream package requires Python>=3.12; marker keeps `pip install -r
+# requirements-formal.txt` from hard-failing the whole file on 3.10/3.11
+# CI legs (z3-solver/cvc5/provably above are still installed there).
+symproof @ git+https://github.com/BlockScience/sympy-proof.git@2244e0d34a0b1588993abe91d5ba1aac5975ad6e ; python_version >= "3.12"

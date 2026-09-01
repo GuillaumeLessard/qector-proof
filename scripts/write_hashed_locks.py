@@ -26,6 +26,7 @@ RUNTIME = [
     ("pygments", "2.20.0"),
     ("colorama", "0.4.6"),
     ("tomli", "2.4.1"),
+    ("exceptiongroup", "1.3.1"),
 ]
 
 FORMAL = [

@@ -1,0 +1,84 @@
+{
+  "alongside": {
+    "discipline": "Distance claims are out-of-scope for decoder algebraic contracts (TODO 7); stored side-by-side, not mixed",
+    "distance_hashes": {
+      "[[144,12,12]]-gross": "a3c6b3fdf36ef2e79b08db0fdc5fdef513ebb3d4cf32d4b6ad22ceab7cc5dc13",
+      "[[70,6,9]]": "4df04e5f48278a191bf8d45ae7911c946119293845ae935a378e504e14ee0477",
+      "[[90,8,10]]": "a09ddb105371bcc6cf1f1befc3741b8ff2439ced1e04d55de999564a60809639",
+      "surface_d3": "5a7a6fc9320d925bdd64891a908fe4bc2a03bf7723b0bcd334d4bca7d0773eec",
+      "toric_L3": "a2fe0277e3f5ace221dcd5d2dd00231aa7fe5807da02bbff2715e004ed6e5c9d",
+      "toric_L5": "1d8bb5d650fbd10224a44eed81c4ccfda7c8a83b893c69ff423e60db06921d00"
+    },
+    "manual_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "wheel_version": "1.0.0"
+  },
+  "certificates": {
+    "[[144,12,12]]-gross": {
+      "certificate_hash": "a3c6b3fdf36ef2e79b08db0fdc5fdef513ebb3d4cf32d4b6ad22ceab7cc5dc13",
+      "code": "[[144,12,12]]-gross",
+      "d": 12,
+      "family": "gross",
+      "k": 12,
+      "n": 144,
+      "separation_note": "Distance certificate kept separate from Hc=s / dual feasibility per TODO 7 (explicit non-goal)",
+      "source": "QECLean",
+      "statement": "[[144,12,12]]-gross n=144 k=12 d=12 (gross) via QECLean"
+    },
+    "[[70,6,9]]": {
+      "certificate_hash": "4df04e5f48278a191bf8d45ae7911c946119293845ae935a378e504e14ee0477",
+      "code": "[[70,6,9]]",
+      "d": 9,
+      "family": "bivariate_bicycle",
+      "k": 6,
+      "n": 70,
+      "separation_note": "Distance certificate kept separate from Hc=s / dual feasibility per TODO 7 (explicit non-goal)",
+      "source": "Lean-QEC",
+      "statement": "[[70,6,9]] n=70 k=6 d=9 (bivariate_bicycle) via Lean-QEC"
+    },
+    "[[90,8,10]]": {
+      "certificate_hash": "a09ddb105371bcc6cf1f1befc3741b8ff2439ced1e04d55de999564a60809639",
+      "code": "[[90,8,10]]",
+      "d": 10,
+      "family": "bivariate_bicycle",
+      "k": 8,
+      "n": 90,
+      "separation_note": "Distance certificate kept separate from Hc=s / dual feasibility per TODO 7 (explicit non-goal)",
+      "source": "Lean-QEC",
+      "statement": "[[90,8,10]] n=90 k=8 d=10 (bivariate_bicycle) via Lean-QEC"
+    },
+    "surface_d3": {
+      "certificate_hash": "5a7a6fc9320d925bdd64891a908fe4bc2a03bf7723b0bcd334d4bca7d0773eec",
+      "code": "surface_d3",
+      "d": 3,
+      "family": "surface",
+      "k": 1,
+      "n": 9,
+      "separation_note": "Distance certificate kept separate from Hc=s / dual feasibility per TODO 7 (explicit non-goal)",
+      "source": "QECLean",
+      "statement": "surface_d3 n=9 k=1 d=3 (surface) via QECLean"
+    },
+    "toric_L3": {
+      "certificate_hash": "a2fe0277e3f5ace221dcd5d2dd00231aa7fe5807da02bbff2715e004ed6e5c9d",
+      "code": "toric_L3",
+      "d": 3,
+      "family": "toric",
+      "k": 2,
+      "n": 9,
+      "separation_note": "Distance certificate kept separate from Hc=s / dual feasibility per TODO 7 (explicit non-goal)",
+      "source": "QECLean",
+      "statement": "toric_L3 n=9 k=2 d=3 (toric) via QECLean"
+    },
+    "toric_L5": {
+      "certificate_hash": "1d8bb5d650fbd10224a44eed81c4ccfda7c8a83b893c69ff423e60db06921d00",
+      "code": "toric_L5",
+      "d": 5,
+      "family": "toric",
+      "k": 2,
+      "n": 25,
+      "separation_note": "Distance certificate kept separate from Hc=s / dual feasibility per TODO 7 (explicit non-goal)",
+      "source": "QECLean",
+      "statement": "toric_L5 n=25 k=2 d=5 (toric) via QECLean"
+    }
+  },
+  "schema": "qector-distance-certs-v1"
+}

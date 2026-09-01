@@ -1,0 +1,40 @@
+{
+  "attic": "formal_verification/isabelle/attic/Qector_B1.thy",
+  "cert_status": "not_part_of_cert",
+  "derivation_sketch": [
+    "Attic theory Qector_B1.thy proves only: every finite graph has a cardinality-optimal matching (existence from finiteness of Pow G).",
+    "It is NOT part of the cert (formal_verification/isabelle/attic/README.md).",
+    "Weighted dual slack, collision t*, blossom invariants, and tight-edge MWPM (manual Thm 5\u20137) have no published Isabelle formalisation.",
+    "No invented lemma names (tight_edges_contain_optimal_matching is not in the Graph Library)."
+  ],
+  "formally_verified": false,
+  "isabelle_invariants": {
+    "blossom_invariant": "blossom is odd cycle with base; contracted graph preserves augmenting paths",
+    "dual_invariant": "forall edge (u,v): y_u + y_v + \u03a3 z_B \u2265 w_uv  (dual feasible)  <=> B1 slack \u22650",
+    "forest_invariant": "alternating forest with Grow/Frozen/Shrinking states; parent pointers acyclic",
+    "matching_invariant": "matching is a set of vertex-disjoint edges",
+    "tight_edge_invariant": "matching \u2286 E_tight where slack=0"
+  },
+  "licensing": "Isabelle/HOL BSD; AFP entry BSD \u2014 reuse allowed with attribution, no viral copyleft; note in LICENSE.txt if Isabelle files vendored",
+  "paper": "arXiv:2412.20878, Journal of Automated Reasoning 2026, Abdulaziz & Mehlhorn",
+  "proof_artifact": {
+    "bridge_file": "proof_artifacts\\isabelle_blossom_mapping.json",
+    "compilation_status": "source_only",
+    "compiled_artifact": null,
+    "compiled_sha256": null,
+    "key": "isabelle",
+    "note": "Source-only hash is sufficient for D1 discipline.  Compiled-artefact hash is required for D2; absent here means the interactive proof toolchain (lean / coqc / isabelle) has not been run against this workspace.",
+    "pending_compile": true,
+    "source_file": "formal_verification\\isabelle\\attic\\Qector_B1.thy",
+    "source_sha256": "a9ad2a934f6d4e65b4c23603710b95a1524119ebd27f181c6daa5319e26240bd"
+  },
+  "proof_artifact_schema": "qector-proof-artifact-v1",
+  "qector_mapping": {
+    "collision_time": "maps to Isabelle's dual update step: t* = (w - y_u - y_v)/2 for both growing",
+    "dual_slack_ge_0": "maps to dual_invariant with y_u = dual var of vertex u, z_B for blossom B",
+    "event_queue": "maps to Isabelle's priority queue of tight edges ordered by slack/2",
+    "forest_invariants": "maps to forest_invariant: SparseBlossom states {Growing,Frozen,Shrinking} refine Isabelle's Grow/Match/Blossom",
+    "tight_edge_inclusion": "maps to tight_edge_invariant: any MWPM can be chosen inside E_tight"
+  },
+  "reuse_constraint": "If vending Isabelle theories, keep AFP BSD header; QECTOR source-available remains separate"
+}

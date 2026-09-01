@@ -1,0 +1,61 @@
+{
+  "bundles": {
+    "dem_collapse": {
+      "has_symproof": true,
+      "payload": {
+        "example": "p1=0.01 p2=0.02 => p=0.0298",
+        "lemma": "dem_parallel_edge_collapse",
+        "statement": "p_collapsed = 1 - \u220f(1-p_i) for parallel edges; w = ln((1-p)/p)"
+      },
+      "sha256": "8ed86bdfae3cfaf64984677c10d54b976af9fd4625e316efad0fd883d6ce288f"
+    },
+    "dual_slack": {
+      "has_symproof": true,
+      "payload": {
+        "chain": [
+          "dy/dt in {+1,0,-1}",
+          "df/dt = -dy_u/dt - dy_v/dt - \u03a3 dz/dt",
+          "|df/dt| \u22642",
+          "collision time t* = (w - y_u - y_v)/2 for Growing-Growing",
+          "tight edge E_tight = {slack==0} contains optimal matching"
+        ],
+        "lemma": "dual_slack_feasibility",
+        "statement": "slack_uv = w_uv - (y_u+y_v+ \u03a3 z_B) \u22650  => dual feasible"
+      },
+      "sha256": "f3f572d72a95cb3e190fcd9749726b724cf1c01b923b9215b7eb858279982255"
+    },
+    "gf2_linearity": {
+      "has_symproof": true,
+      "payload": {
+        "corollary": "Hc = He \u21d4 H(c+e)=0",
+        "lemma": "gf2_linearity",
+        "proof_sketch": "matrix multiplication distributes; reduction mod2 is homomorphism",
+        "statement": "forall H in F2^{m\u00d7n}, forall c,e in F2^n: H*(c+e) = H*c + H*e (mod 2)",
+        "sympy_expr": "Mod(H*(c + e), 2)"
+      },
+      "sealed_hash": "493625beae41c3acc178e260358b6b771017f50c514d514bd754d6fe3b939b30",
+      "sha256": "493625beae41c3acc178e260358b6b771017f50c514d514bd754d6fe3b939b30"
+    },
+    "imHT_in_ker": {
+      "has_symproof": true,
+      "payload": {
+        "lemma": "imHT_subset_ker",
+        "proof": "row space vector v = x^T H => Hv^T = H H^T x =0 when H self-orthogonal",
+        "statement": "For CSS code Hx*Hz^T=0: every row of H lies in ker(H) and im(H^T) \u2286 ker(H)"
+      },
+      "sha256": "7624322c1703494a2d3c791a915e2a693ca48e962774cd92fa72b79bcafd7de7"
+    },
+    "rank_nullity": {
+      "has_symproof": true,
+      "payload": {
+        "instance": "Steane Hx rank 3 => dim ker = 7-3=4",
+        "lemma": "gf2_rank_nullity",
+        "statement": "For H in F2^{m\u00d7n}, rank(H)+nullity(H)=n; dim ker(H)= n - rank(H)",
+        "sympy": "rank + nullity = n"
+      },
+      "sha256": "681779556a0489f708a817d8275fa45428519bb237e2fb19679c1add828d2eea"
+    }
+  },
+  "composite_sha256": "c12bfd79f38df5b3a4cbed974542fd1cf72bc53c0000135f3faa90cc493e3d2d",
+  "count": 5
+}

@@ -1,0 +1,115 @@
+{
+  "author": "Guillaume Lessard / iD01t Productions",
+  "claim_boundary": "Theorem statement per Reference Manual section header",
+  "claim_class": "",
+  "doi": "https://doi.org/10.5281/zenodo.21941046",
+  "environment": {
+    "architecture": "64bit",
+    "captured_at_utc": "2026-09-01T17:29:20.266734+00:00",
+    "cpu_model": "AMD64 Family 22 Model 48 Stepping 1, AuthenticAMD",
+    "executable_name": "python.exe",
+    "git_commit": "cea006432239835c52fd29960131a70d0bff4477",
+    "hardware": {
+      "cuda_available": false,
+      "opencl_available": false
+    },
+    "iut": {
+      "distribution_match": true,
+      "distribution_version": "1.0.0",
+      "extension_name": "qector_decoder_v3.cp312-win_amd64.pyd",
+      "extension_sha256": "f2b4c60c5b96d2c764afe69c2b5a55c87026fe83e742ec025382d927c1b9ecb7",
+      "importable": true,
+      "observed_version": "1.0.0",
+      "package": "qector-decoder-v3",
+      "pinned_version": "1.0.0"
+    },
+    "machine": "AMD64",
+    "numpy": "2.2.6",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "proof_seed": 20260829,
+    "python": "3.12.0",
+    "python_implementation": "CPython",
+    "release": "11",
+    "system": "Windows"
+  },
+  "finished_at": "2026-09-01T17:29:22.497330+00:00",
+  "generated_at_utc": "2026-09-01T17:29:22.497330+00:00",
+  "identity": {
+    "author": "Guillaume Lessard / iD01t Productions",
+    "company": "iD01t Productions",
+    "contact": "admin@qector.store",
+    "doi": "https://doi.org/10.5281/zenodo.21941046",
+    "doi_short": "10.5281/zenodo.21941046",
+    "iut_package": "qector-decoder-v3",
+    "iut_pinned_version": "1.0.0",
+    "license": "Source-available (PolyForm Noncommercial 1.0.0)",
+    "manual_canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "manual_filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "orcid": "0009-0000-3465-3753",
+    "suite": "qector-proof-suite",
+    "suite_version": "1.2.1",
+    "website": "https://www.qector.store"
+  },
+  "iut": {
+    "observed_version": "1.0.0",
+    "package": "qector-decoder-v3",
+    "pinned_version": "1.0.0",
+    "version_match": true
+  },
+  "license": "Source-available (PolyForm Noncommercial 1.0.0)",
+  "manual": {
+    "canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "observed_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc"
+  },
+  "orcid": "0009-0000-3465-3753",
+  "proof_seed": 20260829,
+  "reference_manual": {
+    "advertised_zenodo_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "drift_from_canonical": false,
+    "filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "observed_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "present": true
+  },
+  "results": [
+    {
+      "note": "section 8.5 worked example: OSD residual on H=[[1,1,0],[0,1,1]] s=[1,0] -> faithful correction.",
+      "passed": true,
+      "test": "test_T11_01_worked_example_section_8_5"
+    },
+    {
+      "note": "BpOsdDecoder on Steane Hx with osd_order in {0,1,2}: faithful on every single-qubit error.",
+      "passed": true,
+      "test": "test_T11_02_osd_faithful_on_steane"
+    },
+    {
+      "note": "section 8.4 hypergraph: every weight-1 syndrome decodes to a weight <= 4 faithful correction (OSD-0).",
+      "passed": true,
+      "test": "test_T11_03_weight1_hypergraph_section_8_4"
+    },
+    {
+      "note": "LLR independence verified on the section 8.4 hypergraph: two BpOsd decoders with priors p=0.5 and p=0.001 are both syndrome-faithful on every weight-1 error (12/12 syndromes).",
+      "passed": true,
+      "test": "test_T11_04_llr_independence_algebraic_guarantee"
+    }
+  ],
+  "schema": "qector-theorem-cert-v1",
+  "started_at": "2026-09-01T17:29:19.680775+00:00",
+  "suite": "qector-proof-suite",
+  "suite_version": "1.2.1",
+  "summary": {
+    "failed": 0,
+    "passed": 4,
+    "success": true,
+    "tests_run": 4
+  },
+  "theorem": {
+    "decoder_family": "BpOsdDecoder",
+    "evidence_anchor": "section 8.2; section 8.4 worked example; section 8.5 worked example; Table 19.1",
+    "manual_section": "8.2",
+    "number": 11,
+    "statement": "Let B be a rank-r column basis of H, and let s_eff = s + H_fixed e_fixed be the residual. The system H_B e_B = s_eff has a solution whenever s is reachable, and every OSD candidate c = e_fixed + (e_B on B, 0 elsewhere) satisfies H c = s. LLRs only influence the coset selection, never the syndrome validity.",
+    "title": "OSD residual solve faithfulness"
+  }
+}

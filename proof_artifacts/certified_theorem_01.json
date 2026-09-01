@@ -1,0 +1,120 @@
+{
+  "author": "Guillaume Lessard / iD01t Productions",
+  "claim_boundary": "Theorem statement per Reference Manual section header",
+  "claim_class": "",
+  "doi": "https://doi.org/10.5281/zenodo.21941046",
+  "environment": {
+    "architecture": "64bit",
+    "captured_at_utc": "2026-09-01T17:29:13.599315+00:00",
+    "cpu_model": "AMD64 Family 22 Model 48 Stepping 1, AuthenticAMD",
+    "executable_name": "python.exe",
+    "git_commit": "cea006432239835c52fd29960131a70d0bff4477",
+    "hardware": {
+      "cuda_available": false,
+      "opencl_available": false
+    },
+    "iut": {
+      "distribution_match": true,
+      "distribution_version": "1.0.0",
+      "extension_name": "qector_decoder_v3.cp312-win_amd64.pyd",
+      "extension_sha256": "f2b4c60c5b96d2c764afe69c2b5a55c87026fe83e742ec025382d927c1b9ecb7",
+      "importable": true,
+      "observed_version": "1.0.0",
+      "package": "qector-decoder-v3",
+      "pinned_version": "1.0.0"
+    },
+    "machine": "AMD64",
+    "numpy": "2.2.6",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "proof_seed": 20260829,
+    "python": "3.12.0",
+    "python_implementation": "CPython",
+    "release": "11",
+    "system": "Windows"
+  },
+  "finished_at": "2026-09-01T17:29:14.485571+00:00",
+  "generated_at_utc": "2026-09-01T17:29:14.485571+00:00",
+  "identity": {
+    "author": "Guillaume Lessard / iD01t Productions",
+    "company": "iD01t Productions",
+    "contact": "admin@qector.store",
+    "doi": "https://doi.org/10.5281/zenodo.21941046",
+    "doi_short": "10.5281/zenodo.21941046",
+    "iut_package": "qector-decoder-v3",
+    "iut_pinned_version": "1.0.0",
+    "license": "Source-available (PolyForm Noncommercial 1.0.0)",
+    "manual_canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "manual_filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "orcid": "0009-0000-3465-3753",
+    "suite": "qector-proof-suite",
+    "suite_version": "1.2.1",
+    "website": "https://www.qector.store"
+  },
+  "iut": {
+    "observed_version": "1.0.0",
+    "package": "qector-decoder-v3",
+    "pinned_version": "1.0.0",
+    "version_match": true
+  },
+  "license": "Source-available (PolyForm Noncommercial 1.0.0)",
+  "manual": {
+    "canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "observed_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc"
+  },
+  "orcid": "0009-0000-3465-3753",
+  "proof_seed": 20260829,
+  "reference_manual": {
+    "advertised_zenodo_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "drift_from_canonical": false,
+    "filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "observed_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "present": true
+  },
+  "results": [
+    {
+      "note": "Ran Theorem 1 across 7 graphlike families and 7 decoder families; 252 single-error syndromes tested.",
+      "passed": true,
+      "test": "test_T1_01_universal_Hc_eq_s_graphlike_families"
+    },
+    {
+      "note": "Zero syndrome on ring(5): Blossom returned a vector in ker(H).",
+      "passed": true,
+      "test": "test_T1_02_Hc_eq_s_zero_syndrome"
+    },
+    {
+      "note": "Converse: H c = s => c + e in ker(H), Appendix E.1 worked example (Steane [[7,1,3]] e=[0,0,0,0,0,1,0]).",
+      "passed": true,
+      "test": "test_T1_03_converse_round_trip_steane"
+    },
+    {
+      "note": "Corollary 1.1: H c = s on every reachable single-error syndrome of rep(5), and zero-syndrome correction is in ker(H).",
+      "passed": true,
+      "test": "test_T1_04_degeneracy_coset_validity"
+    },
+    {
+      "note": "Contract (section 4): every decoder returns length-n corrections for rep(5) over all 5 single-error syndromes.",
+      "passed": true,
+      "test": "test_T1_05_correction_length_contract"
+    }
+  ],
+  "schema": "qector-theorem-cert-v1",
+  "started_at": "2026-09-01T17:29:12.248728+00:00",
+  "suite": "qector-proof-suite",
+  "suite_version": "1.2.1",
+  "summary": {
+    "failed": 0,
+    "passed": 5,
+    "success": true,
+    "tests_run": 5
+  },
+  "theorem": {
+    "decoder_family": "BlossomDecoder, UnionFindDecoder, FastUnionFindDecoder, SparseBlossomDecoder, NativeAutoDecoder, AutoDecoder, HybridCascadeDecoder",
+    "evidence_anchor": "section 3.1 (Theorem 1, Corollary 1.1); Appendix C python/tests/test_syndrome_faithfulness.py; src/cross_decoder_tests.rs",
+    "manual_section": "3.1",
+    "number": 1,
+    "statement": "For any H, e, c with H c = s = H e, faithfulness is equivalent to (c + e) in ker(H). Many distinct errors share one syndrome; any c in the coset e + ker(H) is syndrome-valid.",
+    "title": "Syndrome faithfulness and correction validity"
+  }
+}

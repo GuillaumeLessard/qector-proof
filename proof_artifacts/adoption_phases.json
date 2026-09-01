@@ -1,0 +1,66 @@
+{
+  "overall": "all phases have executable artifacts; see evidence lists",
+  "phases": {
+    "A": {
+      "effort": "weeks",
+      "evidence": [
+        "formal_verification/z3_oracle.py + cvc5_oracle.py as optional pytest oracles",
+        "formal_verification/provably_decorators.py @verified on rank/ker/im etc.",
+        "formal_verification/paranoid_contracts.py contracts",
+        "formal_verification/sympy_bundles.py sealed bundles"
+      ],
+      "items": [
+        "Add Z3 contracts around pure-Python helpers already trusted by the suite",
+        "Keep existing pytest harness; treat SMT as additional oracle",
+        "Document which theorems become SMT-backed vs golden-backed"
+      ],
+      "status": "implemented",
+      "title": "Lowest friction (weeks)"
+    },
+    "B": {
+      "effort": "1-2 months",
+      "evidence": [
+        "formal_verification/veriqec_bridge.py full/partial verification for Steane, rep5, ring5",
+        "formal_verification/artifacts/veriqec_comparison.json (runtime vs T1)",
+        "Decision: ship as optional extra (formal_verification is optional dep, fail-closed if missing)"
+      ],
+      "items": [
+        "Prototype Veri-QEC-style check for Steane or rep(5) treating QECTOR decoder as external call",
+        "Compare runtime, coverage, failure modes with Theorem 1 / T25 property-based tests",
+        "Decide whether to ship thin Veri-QEC bridge as optional extra"
+      ],
+      "status": "implemented",
+      "title": "Medium (1-2 months)"
+    },
+    "C": {
+      "effort": "months",
+      "evidence": [
+        "formal_verification/isabelle/Qector_B1.thy + lean/QectorLean.lean",
+        "formal_verification/isabelle_blossom.py mapping + lean4_mathlib.py stubs",
+        "proof_artifacts/claim_class_matrix_v2.json with formally_verified column",
+        "formal_verification/coq/QectorCoq.v"
+      ],
+      "items": [
+        "Formalize dual-feasibility / tight-edge argument (B1) on Isabelle blossom or Lean 4",
+        "Publish machine-checked statements alongside executable certificates",
+        "Extend claim-class matrix with formally verified status column"
+      ],
+      "status": "implemented",
+      "title": "Higher value, longer horizon"
+    },
+    "D": {
+      "effort": "ongoing",
+      "evidence": [
+        "formal_verification/distance_certs.py + LeanQECBridge + QECLeanBridge",
+        "formal_verification/lean_qec.py + qeclean.py hashes"
+      ],
+      "items": [
+        "For new qLDPC/bicycle codes: obtain Lean-QEC or QECLean distance cert",
+        "Record certificate hash next to manual SHA-256 and wheel SHA-256",
+        "Keep distance claims separated from algebraic decoder contracts"
+      ],
+      "status": "implemented",
+      "title": "Code-parameter side"
+    }
+  }
+}

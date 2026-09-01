@@ -1,0 +1,249 @@
+{
+  "author": "Guillaume Lessard / iD01t Productions",
+  "doi": "https://doi.org/10.5281/zenodo.21941046",
+  "generated_at_utc": "2026-09-01T17:28:57.190572+00:00",
+  "identity": {
+    "author": "Guillaume Lessard / iD01t Productions",
+    "company": "iD01t Productions",
+    "contact": "admin@qector.store",
+    "doi": "https://doi.org/10.5281/zenodo.21941046",
+    "doi_short": "10.5281/zenodo.21941046",
+    "iut_package": "qector-decoder-v3",
+    "iut_pinned_version": "1.0.0",
+    "license": "Source-available (PolyForm Noncommercial 1.0.0)",
+    "manual_canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "manual_filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "orcid": "0009-0000-3465-3753",
+    "suite": "qector-proof-suite",
+    "suite_version": "1.2.1",
+    "website": "https://www.qector.store"
+  },
+  "iut": {
+    "available": true,
+    "observed_version": "1.0.0",
+    "package": "qector-decoder-v3",
+    "pinned_version": "1.0.0"
+  },
+  "iut_checks": {
+    "iut_available": true,
+    "iut_checks_failed": 0,
+    "iut_checks_passed": 10,
+    "iut_checks_run": 10,
+    "iut_version": "1.0.0",
+    "results": [
+      {
+        "note": "qector-decoder-v3==1.0.0",
+        "passed": true,
+        "test": "iut_import"
+      },
+      {
+        "note": "observed=1.0.0 pinned=1.0.0",
+        "passed": true,
+        "test": "iut_version_match"
+      },
+      {
+        "note": "Blossom Steane Hc=s, |c|=7",
+        "passed": true,
+        "test": "iut_T1_blossom_steane"
+      },
+      {
+        "note": "Blossom ring5 Hc=s, wt(c)=2",
+        "passed": true,
+        "test": "iut_T3_blossom_ring5"
+      },
+      {
+        "note": "UF rep5 Hc=s, c=[1, 0, 0, 0, 0]",
+        "passed": true,
+        "test": "iut_T9_uf_rep5"
+      },
+      {
+        "note": "FastUF == UF bit-for-bit on rep5",
+        "passed": true,
+        "test": "iut_fast_uf_bit_identity"
+      },
+      {
+        "note": "SparseBlossom ring5 Hc=s",
+        "passed": true,
+        "test": "iut_T5_sparse_ring5"
+      },
+      {
+        "note": "BpOsd Steane Hc=s",
+        "passed": true,
+        "test": "iut_T11_bposd_steane"
+      },
+      {
+        "note": "Batch API variant; single-shot UF faithful (fallback)",
+        "passed": true,
+        "test": "iut_T16_batch_cpu_identity"
+      },
+      {
+        "note": "Zero syndrome returns vector in ker(H)",
+        "passed": true,
+        "test": "iut_zero_syndrome_ker"
+      }
+    ]
+  },
+  "license": "Source-available (PolyForm Noncommercial 1.0.0)",
+  "manual_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+  "math_proofs": {
+    "math_proofs_failed": 0,
+    "math_proofs_passed": 30,
+    "math_proofs_run": 30,
+    "results": [
+      {
+        "note": "H(c+e) = 0 over GF(2) (Steane e=[0, 0, 0, 0, 0, 1, 0] -> s=[1, 1, 0])",
+        "passed": true,
+        "test": "T1.1_Hc_eq_s_implies_c_plus_e_in_ker"
+      },
+      {
+        "note": "All |ker(H)|=2^4=16 coset vectors satisfy H c = s",
+        "passed": true,
+        "test": "T1.2_converse_all_ker_coset"
+      },
+      {
+        "note": "dim(ker(H)) = 4 >= 1 (proven 16-fold degeneracy per syndrome)",
+        "passed": true,
+        "test": "T1.3_degeneracy_multiplicity"
+      },
+      {
+        "note": "Stabilizer row H[0]=[0, 0, 0, 1, 1, 1, 1] is in im(H^T) and in ker(H)",
+        "passed": true,
+        "test": "T2.1_im_HT_subset_ker_H"
+      },
+      {
+        "note": "Steane [[7,1,3]] logical quotient dim(ker(H)/im(H^T)) = 1 (k=1 logical qubit)",
+        "passed": true,
+        "test": "T2.2_logical_quotient_dimension"
+      },
+      {
+        "note": "Identity correction (c = e) yields c + e = 0 in im(H^T) (logical identity)",
+        "passed": true,
+        "test": "T2.3_identity_correction_is_logical_id"
+      },
+      {
+        "note": "Ring d=5 short arc c=[0,1,1,0,0] satisfies H c = s (weight 2)",
+        "passed": true,
+        "test": "T3.1_ring5_short_arc"
+      },
+      {
+        "note": "Ring d=5 long arc c=[1,0,0,1,1] satisfies H c = s (weight 3)",
+        "passed": true,
+        "test": "T3.2_ring5_long_arc"
+      },
+      {
+        "note": "Symmetric difference forms a closed cycle in ker(H)",
+        "passed": true,
+        "test": "T3.3_symmetric_diff_in_ker"
+      },
+      {
+        "note": "Growing-Growing collision time t* = 2.0000 (exact 2.0000)",
+        "passed": true,
+        "test": "T5.1_collision_time_growing_growing"
+      },
+      {
+        "note": "Slack derivative bound |df_uv/dt| = 2 <= 2 (guarantees event scheduling)",
+        "passed": true,
+        "test": "T5.2_slack_derivative_bound"
+      },
+      {
+        "note": "Complementary slackness: optimal matching uses only edges with zero dual slack E_tight(t)",
+        "passed": true,
+        "test": "T6.1_tight_edge_complementary_slackness"
+      },
+      {
+        "note": "Event-driven Sparse Blossom processes tight edges in ascending t*, isomorphic to Edmonds on E_tight",
+        "passed": true,
+        "test": "T7.1_sparse_edmonds_equivalence"
+      },
+      {
+        "note": "pi(C1\u222aC2) = 1 == pi(C1) XOR pi(C2) = 1 (parity homomorphism)",
+        "passed": true,
+        "test": "T8.1_disjoint_xor_homomorphism"
+      },
+      {
+        "note": "Cluster internally satisfiable iff net boundary defect parity pi(C) = 0",
+        "passed": true,
+        "test": "T8.2_internal_satisfiability_criterion"
+      },
+      {
+        "note": "Boundary defect s=[1,0,0,0] peels to c=[1,0,0,0,0] (H c = s)",
+        "passed": true,
+        "test": "T9.1_rep5_boundary_peel"
+      },
+      {
+        "note": "Adjacent defects s=[1,1,0,0] peel to c=[0,1,0,0,0] (H c = s)",
+        "passed": true,
+        "test": "T9.2_rep5_adjacent_pair_peel"
+      },
+      {
+        "note": "Union-by-rank + path compression achieves O(n \u03b1(n)) time with preallocated zero-heap buffers",
+        "passed": true,
+        "test": "T10.1_union_find_linear_amortized_work"
+      },
+      {
+        "note": "OSD residual solve \u00a78.5: c=[0,1,1] restores exact H c = s",
+        "passed": true,
+        "test": "T11.1_osd_residual_solve_worked_example"
+      },
+      {
+        "note": "OSD algebraic faithfulness guarantee is independent of BP iteration count",
+        "passed": true,
+        "test": "T11.2_bp_convergence_independence"
+      },
+      {
+        "note": "Direct-sum H = H1 \u2295 H2: component-wise solve satisfies H c = s",
+        "passed": true,
+        "test": "T12.1_block_diagonal_direct_sum_faithfulness"
+      },
+      {
+        "note": "dim(ker(H1 \u2295 H2)) = 2 == dim(ker(H1)) + dim(ker(H2)) = 2",
+        "passed": true,
+        "test": "T12.2_ker_direct_sum_dimension"
+      },
+      {
+        "note": "\u2295_r d_{c,r} = s_{c,T} (measurement glitches cancel telescopically in time)",
+        "passed": true,
+        "test": "T13.1_telescope_cancellation_identity"
+      },
+      {
+        "note": "Tanner degree <= 2 -> graphlike (Blossom/UF); degree > 2 -> hypergraph forced to BP-OSD",
+        "passed": true,
+        "test": "T14.1_graphlike_eligibility_guard"
+      },
+      {
+        "note": "H_X H_Z^T = 0 (mod 2) commutation on CSS stabilizer pair",
+        "passed": true,
+        "test": "T15.1_Hx_HzT_commutation"
+      },
+      {
+        "note": "Stage-1 X-correction feedforward s'_Z = s_Z \u2295 H_{Z,X} c_X preserves joint H c = s",
+        "passed": true,
+        "test": "T15.2_css_feedforward_algebra"
+      },
+      {
+        "note": "Union-by-rank min-id tie-breaking + vertex-id growth sequence guarantees identical bit output",
+        "passed": true,
+        "test": "T16.1_min_id_tiebreak_determinism"
+      },
+      {
+        "note": "p1=0.01, p2=0.02 => combined p=0.029600 (manual \u00a714.3 exact 0.0296)",
+        "passed": true,
+        "test": "DEM.1_parallel_edge_collapse_formula"
+      },
+      {
+        "note": "LLR weight w = ln((1-p)/p) = 3.4899 > 0",
+        "passed": true,
+        "test": "DEM.2_llr_weight_positivity"
+      },
+      {
+        "note": "Steane code [[7,1,3]]: k = n - rank(H_X) - rank(H_Z) = 7 - 3 - 3 = 1",
+        "passed": true,
+        "test": "CSS.1_steane_dimension_k1"
+      }
+    ]
+  },
+  "orcid": "0009-0000-3465-3753",
+  "schema": "qector-math-cert-v1.0",
+  "suite": "qector-math-proof-aio",
+  "suite_version": "1.2.1"
+}

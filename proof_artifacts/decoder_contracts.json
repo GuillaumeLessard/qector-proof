@@ -1,0 +1,116 @@
+{
+  "contracts": [
+    {
+      "cert_label": "tested-only",
+      "claim_boundary": "UnionFind is graphlike (max degree <= 2); faithful Hc=s on graphlike inputs; not minimum-weight and not a hard dual solver.",
+      "decoder": "UnionFind",
+      "preconditions": [
+        "is_graphlike"
+      ],
+      "theorem": "T9 / Ch.7"
+    },
+    {
+      "cert_label": "structural",
+      "claim_boundary": "FastUF preserves the UnionFind contract on graphlike inputs with zero-allocation structure (T10).  Linear amortised work.",
+      "decoder": "FastUF",
+      "preconditions": [
+        "is_graphlike"
+      ],
+      "theorem": "T10 / Ch.7"
+    },
+    {
+      "cert_label": "tested-only",
+      "claim_boundary": "BlossomDecoder is exact (MWPM) on audited small codes; the full T7-exact proof is pending (T7-split per D.0/D.1). Faithfulness is verified by Hc=s on every audited input.",
+      "decoder": "BlossomDecoder",
+      "preconditions": [
+        "is_graphlike"
+      ],
+      "theorem": "T5-T7 / Ch.5-6"
+    },
+    {
+      "cert_label": "tested-only",
+      "claim_boundary": "SparseBlossomDecoder is faithful + near-optimal on tested families per \u00a76.6; mwpm_exact is FALSE until T7-exact has a compiled proof hash (T7-split claim matrix row 7).  Adaptive k-nearest escalation falls back to exact solver preserving Hc=s.",
+      "decoder": "SparseBlossomDecoder",
+      "preconditions": [
+        "is_graphlike"
+      ],
+      "theorem": "T7 / Ch.6.6"
+    },
+    {
+      "cert_label": "smt_backed",
+      "claim_boundary": "BpOsdDecoder is faithful on scoped GF(2) parity-check matrices (T11.1 / T11.2).  BP numerics remain tested evidence; the algebraic residual solve is certified by Hc=s.",
+      "decoder": "BpOsdDecoder",
+      "preconditions": [],
+      "theorem": "T11 / Ch.8"
+    },
+    {
+      "cert_label": "tested-only",
+      "claim_boundary": "LookupTableDecoder is exact on the stored domain with the size gate domain_size <= 4096.  Faithfulness via Hc=s.",
+      "decoder": "LookupTableDecoder",
+      "preconditions": [
+        "<lambda>"
+      ],
+      "theorem": "Table 4.1"
+    },
+    {
+      "cert_label": "structural",
+      "claim_boundary": "HybridCascade accepts / escalates across decoder tiers; faithfulness is preserved if the chosen tier backend is faithful.",
+      "decoder": "HybridCascade",
+      "preconditions": [],
+      "theorem": "T21 / Ch.11"
+    },
+    {
+      "cert_label": "tested-only",
+      "claim_boundary": "AmbiguityCluster decomposes H = H1 \u2295 H2; component-wise solve gives Hc = s (T12).",
+      "decoder": "AmbiguityCluster",
+      "preconditions": [],
+      "theorem": "T12 / Ch.9"
+    },
+    {
+      "cert_label": "tested-only",
+      "claim_boundary": "TwoStageDecoder is sector-faithful on CSS codes: stage-1 X-correction feedforward s'_Z = s_Z \u2295 H_{Z,X} c_X preserves joint Hc=s (T15).",
+      "decoder": "TwoStageDecoder",
+      "preconditions": [
+        "is_css"
+      ],
+      "theorem": "T15 / Ch.12"
+    },
+    {
+      "cert_label": "tested-only",
+      "claim_boundary": "SpaceTimeDecoder applies detector difference d_{c,t} = s_{c,t} \u2295 s_{c,t-1}; telescope sum \u2295_r d_{c,r} = s_{c,T} in simulation (T13).",
+      "decoder": "SpaceTimeDecoder",
+      "preconditions": [],
+      "theorem": "T13 / Ch.10"
+    },
+    {
+      "cert_label": "tested-only",
+      "claim_boundary": "CUDABatchDecoder returns B(s)[i] = D(s[i]) bit for bit on tested host configurations; permanent tested-only label until compiled bit-identity proof is recorded (T22).",
+      "decoder": "CUDABatchDecoder",
+      "preconditions": [],
+      "theorem": "T22 / Ch.13.2"
+    },
+    {
+      "cert_label": "tested-only",
+      "claim_boundary": "OpenCLBatchDecoder returns B(s)[i] = D(s[i]) bit for bit on tested host configurations; permanent tested-only label.",
+      "decoder": "OpenCLBatchDecoder",
+      "preconditions": [],
+      "theorem": "T22 / Ch.13.2"
+    },
+    {
+      "cert_label": "structural",
+      "claim_boundary": "NativeAutoDecoder routes only; it inherits the backend's contract (faithful if backend is faithful).  Graphlike predicate (max qubit degree <= 2) routes to matching backends.",
+      "decoder": "NativeAutoDecoder",
+      "preconditions": [],
+      "theorem": "T14 / Ch.11.1"
+    }
+  ],
+  "count": 13,
+  "formal_proof_artifact": {
+    "note": "Contract objects are Python (always available) and Z3 SMT (when z3-solver is installed).  The PyCoq / Veri-QEC discharge of these contracts is the binary 10/10 follow-up; honest D1 state keeps them in this Python+Python-predicate form.",
+    "pending_compile": true,
+    "schema": "qector-decoder-contracts-v1",
+    "source": "formal_verification/decoder_contracts.py"
+  },
+  "has_z3": true,
+  "schema": "qector-decoder-contracts-v1"
+}

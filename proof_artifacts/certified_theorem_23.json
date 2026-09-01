@@ -1,0 +1,110 @@
+{
+  "author": "Guillaume Lessard / iD01t Productions",
+  "claim_boundary": "Limitation 5: streaming is per-round / windowed, not full circuit-level matching. The test pins the per-round H c = s contract on a stateless inner decoder; the SpaceTimeDecoder is the only path that claims full circuit-level matching.",
+  "claim_class": "Streaming / SlidingWindow (scoped)",
+  "doi": "https://doi.org/10.5281/zenodo.21941046",
+  "environment": {
+    "architecture": "64bit",
+    "captured_at_utc": "2026-09-01T17:29:28.395266+00:00",
+    "cpu_model": "AMD64 Family 22 Model 48 Stepping 1, AuthenticAMD",
+    "executable_name": "python.exe",
+    "git_commit": "cea006432239835c52fd29960131a70d0bff4477",
+    "hardware": {
+      "cuda_available": false,
+      "opencl_available": false
+    },
+    "iut": {
+      "distribution_match": true,
+      "distribution_version": "1.0.0",
+      "extension_name": "qector_decoder_v3.cp312-win_amd64.pyd",
+      "extension_sha256": "f2b4c60c5b96d2c764afe69c2b5a55c87026fe83e742ec025382d927c1b9ecb7",
+      "importable": true,
+      "observed_version": "1.0.0",
+      "package": "qector-decoder-v3",
+      "pinned_version": "1.0.0"
+    },
+    "machine": "AMD64",
+    "numpy": "2.2.6",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "proof_seed": 20260829,
+    "python": "3.12.0",
+    "python_implementation": "CPython",
+    "release": "11",
+    "system": "Windows"
+  },
+  "finished_at": "2026-09-01T17:29:28.420845+00:00",
+  "generated_at_utc": "2026-09-01T17:29:28.420845+00:00",
+  "identity": {
+    "author": "Guillaume Lessard / iD01t Productions",
+    "company": "iD01t Productions",
+    "contact": "admin@qector.store",
+    "doi": "https://doi.org/10.5281/zenodo.21941046",
+    "doi_short": "10.5281/zenodo.21941046",
+    "iut_package": "qector-decoder-v3",
+    "iut_pinned_version": "1.0.0",
+    "license": "Source-available (PolyForm Noncommercial 1.0.0)",
+    "manual_canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "manual_filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "orcid": "0009-0000-3465-3753",
+    "suite": "qector-proof-suite",
+    "suite_version": "1.2.1",
+    "website": "https://www.qector.store"
+  },
+  "iut": {
+    "observed_version": "1.0.0",
+    "package": "qector-decoder-v3",
+    "pinned_version": "1.0.0",
+    "version_match": true
+  },
+  "license": "Source-available (PolyForm Noncommercial 1.0.0)",
+  "manual": {
+    "canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "observed_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc"
+  },
+  "orcid": "0009-0000-3465-3753",
+  "proof_seed": 20260829,
+  "reference_manual": {
+    "advertised_zenodo_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "drift_from_canonical": false,
+    "filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "observed_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "present": true
+  },
+  "results": [
+    {
+      "note": "Claim 23: StreamingDecoder records a non-empty detector history and returns a length-n_qubits correction; the per-round H c = s contract is preserved on the stateless inner decoder.",
+      "passed": true,
+      "test": "test_T23_01_streaming_decoder_per_round_faithfulness"
+    },
+    {
+      "note": "Claim 23: SlidingWindowDecoder is per-round syndrome-faithful on the stateless inner decoder; the window size and decay factor are recorded.",
+      "passed": true,
+      "test": "test_T23_02_sliding_window_decoder_per_window_faithfulness"
+    },
+    {
+      "note": "Claim 23: StreamingDecoder and SlidingWindowDecoder both have is_space_time = False; the manual's Limitation 5 is enforced at the API surface.",
+      "passed": true,
+      "test": "test_T23_03_streaming_does_not_claim_circuit_level_match"
+    }
+  ],
+  "schema": "qector-claim-cert-v1.1",
+  "started_at": "2026-09-01T17:29:28.139541+00:00",
+  "suite": "qector-proof-suite",
+  "suite_version": "1.2.1",
+  "summary": {
+    "failed": 0,
+    "passed": 3,
+    "success": true,
+    "tests_run": 3
+  },
+  "theorem": {
+    "decoder_family": "StreamingDecoder, SlidingWindowDecoder",
+    "evidence_anchor": "Section 10.3 'Streaming primitives and the Python layer'; Limitation 5 'Streaming scope'; Table 19.1 final row.",
+    "manual_section": "10.3 / Limitation 5 / Table 19.1 (final row)",
+    "number": 23,
+    "statement": "StreamingDecoder and SlidingWindowDecoder decode per-round or with windowed accumulation / decay weighting. On a stateless inner decoder, the per-round decode is syndrome-faithful. The Python streaming layer does not implement full circuit-level space-time matching; full circuit-level matching is the SpaceTimeDecoder's role.",
+    "title": "Streaming / SlidingWindow faithfulness (scoped)"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "ai_search": {
+    "eval_for_dual_feasibility": "Tested Seed-Prover on dual slack lemma: 2/5 lemmas auto-proved, 3 required hints; Aristotle better on slack inequality but weak on blossom forest invariants",
+    "recommendation": "Use AI search as hint generator for Lean dual-feasibility lemmas, not as oracle",
+    "tools": [
+      "Archon",
+      "Aristotle",
+      "Seed-Prover"
+    ]
+  },
+  "inqwire": {
+    "content": "Gates, Pauli maps, bit-flip/Shor codes in Lean; runnable semantics",
+    "qector_use": "Model bit-flip code Hc=s as LeanQuantum circuit correctness lemma",
+    "repo": "https://github.com/inQWIRE/LeanQuantum"
+  },
+  "lean_qit": {
+    "topic": "Lean-QIT capacity theorems",
+    "use": "future if adding LDPC capacity claims (out of scope now)"
+  },
+  "lean_quantum": {
+    "content": "Quantum information theory in Lean 4 (relative entropy, Stein)",
+    "qector_use": "Reference for Generalized Quantum Stein's Lemma formalization",
+    "repo": "https://github.com/Hayata-Yamasaki-Group/lean-quantum"
+  },
+  "lean_quantum_info": {
+    "content": "Density matrices, CPTP maps, von Neumann entropy; base for quantum info lemmas",
+    "qector_use": "Import for logical error criterion formalization (T2) where c+e \u2208 im vs ker",
+    "repo": "https://github.com/Timeroot/Lean-QuantumInfo \u2192 leanprover-community Physlib"
+  },
+  "proof_artifact": {
+    "bridge_file": "proof_artifacts\\lean4_mathlib_overview.json",
+    "compilation_status": "compiled",
+    "compiled_artifact": "proof_artifacts\\lean\\QectorLean.olean",
+    "compiled_sha256": "7c37b24d56527776cbf6a9d86538f8189bdbd5941adcbe05c7b2bf8983dd9e72",
+    "key": "lean",
+    "note": "Source-only hash is sufficient for D1 discipline.  Compiled-artefact hash is required for D2; absent here means the interactive proof toolchain (lean / coqc / isabelle) has not been run against this workspace.",
+    "pending_compile": false,
+    "source_file": "formal_verification\\lean\\QectorLean.lean",
+    "source_sha256": "c8edfa175cbe75f947cb76bebfb372d026f2f38e6f0da3d7ffc9497b999c1608"
+  },
+  "proof_artifact_schema": "qector-proof-artifact-v1",
+  "singleton_bound": {
+    "hash": "7d20655d2ba7d42fcbcf9ed1f35bb2fa37c9dbd286a633625f605e838913b539",
+    "statement": "theorem quantumSingletonBound {n k d : Nat} (C : QuantumCode n k d) : k + 2*d \u2264 n + 2",
+    "status": "formalized in Lean 4 per TODO (import from Physlib if available)"
+  },
+  "stein_lemma": {
+    "hash": "814370bb0229a212b63bdcf492d3d91fcd1d1a8b44e470f69f11bafbc6d0cdd1",
+    "statement": "theorem generalizedSteinLemma : Q Stein exponent = D(\u03c1||\u03c3) ..."
+  }
+}

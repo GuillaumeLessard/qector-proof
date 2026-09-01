@@ -1,0 +1,115 @@
+{
+  "author": "Guillaume Lessard / iD01t Productions",
+  "claim_boundary": "Theorem statement per Reference Manual section header",
+  "claim_class": "",
+  "doi": "https://doi.org/10.5281/zenodo.21941046",
+  "environment": {
+    "architecture": "64bit",
+    "captured_at_utc": "2026-09-01T17:29:23.412922+00:00",
+    "cpu_model": "AMD64 Family 22 Model 48 Stepping 1, AuthenticAMD",
+    "executable_name": "python.exe",
+    "git_commit": "cea006432239835c52fd29960131a70d0bff4477",
+    "hardware": {
+      "cuda_available": false,
+      "opencl_available": false
+    },
+    "iut": {
+      "distribution_match": true,
+      "distribution_version": "1.0.0",
+      "extension_name": "qector_decoder_v3.cp312-win_amd64.pyd",
+      "extension_sha256": "f2b4c60c5b96d2c764afe69c2b5a55c87026fe83e742ec025382d927c1b9ecb7",
+      "importable": true,
+      "observed_version": "1.0.0",
+      "package": "qector-decoder-v3",
+      "pinned_version": "1.0.0"
+    },
+    "machine": "AMD64",
+    "numpy": "2.2.6",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "proof_seed": 20260829,
+    "python": "3.12.0",
+    "python_implementation": "CPython",
+    "release": "11",
+    "system": "Windows"
+  },
+  "finished_at": "2026-09-01T17:29:23.464763+00:00",
+  "generated_at_utc": "2026-09-01T17:29:23.464763+00:00",
+  "identity": {
+    "author": "Guillaume Lessard / iD01t Productions",
+    "company": "iD01t Productions",
+    "contact": "admin@qector.store",
+    "doi": "https://doi.org/10.5281/zenodo.21941046",
+    "doi_short": "10.5281/zenodo.21941046",
+    "iut_package": "qector-decoder-v3",
+    "iut_pinned_version": "1.0.0",
+    "license": "Source-available (PolyForm Noncommercial 1.0.0)",
+    "manual_canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "manual_filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "orcid": "0009-0000-3465-3753",
+    "suite": "qector-proof-suite",
+    "suite_version": "1.2.1",
+    "website": "https://www.qector.store"
+  },
+  "iut": {
+    "observed_version": "1.0.0",
+    "package": "qector-decoder-v3",
+    "pinned_version": "1.0.0",
+    "version_match": true
+  },
+  "license": "Source-available (PolyForm Noncommercial 1.0.0)",
+  "manual": {
+    "canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "observed_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc"
+  },
+  "orcid": "0009-0000-3465-3753",
+  "proof_seed": 20260829,
+  "reference_manual": {
+    "advertised_zenodo_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "canonical_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "drift_from_canonical": false,
+    "filename": "QectorDecoder_v3_Reference_Manual_v1.0.0.pdf",
+    "observed_sha256": "ebb77e6462b1fd8672e5f5a61cf381e184dab6073f7590b85427a1d0e3382ddc",
+    "present": true
+  },
+  "results": [
+    {
+      "note": "Theorem 12: ker(H) = ker(H_1) direct-sum ker(H_2) on the disjoint rep(5)+rep(5) fixture; both boundary cycles lift to vectors in ker(H).",
+      "passed": true,
+      "test": "test_T12_01_component_decomposition_ker_identity"
+    },
+    {
+      "note": "Theorem 12 (operational): global Blossom and XOR of per-component Blossom are both syndrome-faithful on all 10 single-error syndromes of disjoint rep(5)+rep(5).",
+      "passed": true,
+      "test": "test_T12_02_global_decode_equals_xor_of_component_decodes"
+    },
+    {
+      "note": "Theorem 12: im(H) = im(H_1) direct-sum im(H_2); syndrome support respects the Tanner-component partition.",
+      "passed": true,
+      "test": "test_T12_03_syndrome_space_decomposes"
+    },
+    {
+      "note": "Theorem 12: AmbiguityClusterDecoder respects the Tanner decomposition; component-localised syndrome produces a component-localised correction.",
+      "passed": true,
+      "test": "test_T12_04_ambiguity_cluster_decoder_decodes_components"
+    }
+  ],
+  "schema": "qector-theorem-cert-v1",
+  "started_at": "2026-09-01T17:29:22.624861+00:00",
+  "suite": "qector-proof-suite",
+  "suite_version": "1.2.1",
+  "summary": {
+    "failed": 0,
+    "passed": 4,
+    "success": true,
+    "tests_run": 4
+  },
+  "theorem": {
+    "decoder_family": "AmbiguityClusterDecoder, BlossomDecoder",
+    "evidence_anchor": "section 9.2; section 9.4 worked example",
+    "manual_section": "9.2",
+    "number": 12,
+    "statement": "Let H = H_1 direct-sum H_2 be a parity-check matrix that decomposes into disjoint Tanner components. Then ker(H) = ker(H_1) direct-sum ker(H_2) and the syndrome space splits as im(H) = im(H_1) direct-sum im(H_2). A decoder preserving the decomposition decodes each component independently and stitches the corrections; the global correction inherits H c = s on the full graph.",
+    "title": "Ambiguity cluster direct-sum decomposition"
+  }
+}

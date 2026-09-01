@@ -1,0 +1,82 @@
+{
+  "claim_boundary": "Algebraic only: existence of c with H c = s for syndromes arising from weight <= t errors; dual slack >= -eps on the smoke triangle. No LER, threshold, or latency claims.",
+  "codes": [
+    {
+      "code": "fv_steane_Hx",
+      "failures": [],
+      "sat": true,
+      "shape": [
+        3,
+        7
+      ],
+      "syndromes_checked": 8,
+      "t": 2,
+      "unique_syndromes": 8
+    },
+    {
+      "code": "rep5",
+      "failures": [],
+      "sat": true,
+      "shape": [
+        4,
+        5
+      ],
+      "syndromes_checked": 16,
+      "t": 2,
+      "unique_syndromes": 16
+    },
+    {
+      "code": "rep7",
+      "failures": [],
+      "sat": true,
+      "shape": [
+        6,
+        7
+      ],
+      "syndromes_checked": 8,
+      "t": 1,
+      "unique_syndromes": 8
+    },
+    {
+      "code": "ring5",
+      "failures": [],
+      "sat": true,
+      "shape": [
+        5,
+        5
+      ],
+      "syndromes_checked": 6,
+      "t": 1,
+      "unique_syndromes": 6
+    },
+    {
+      "code": "ring7",
+      "failures": [],
+      "sat": true,
+      "shape": [
+        7,
+        7
+      ],
+      "syndromes_checked": 8,
+      "t": 1,
+      "unique_syndromes": 8
+    }
+  ],
+  "dual_slack_smoke": {
+    "feasible": true,
+    "min_slack": 0.0
+  },
+  "generated_at_utc": "2026-09-01T17:29:11.945091+00:00",
+  "oracle_summary": {
+    "available": true,
+    "calls": 1,
+    "details": [],
+    "failures": 0,
+    "has_H": true,
+    "solver": "z3"
+  },
+  "sat": true,
+  "schema": "qector-z3-oracle-v1",
+  "solver": "z3",
+  "status": "pass"
+}

@@ -1,0 +1,37 @@
+{
+  "comparison": {
+    "lean_qec": "General: stabilizer theory, binary symplectic, CSS + Bicycle families; distance certificates for 90/70/144 qubit codes via automated tactic",
+    "qeclean": "Specialized: toric L exact + gross 144; Lean 4 proofs via explicit homology and polynomial ring reasoning",
+    "recommendation": "Use Lean-QEC for new bicycle codes, QECLean for toric/surface; record both hashes side-by-side per TODO Phase D",
+    "use_for_qector": "If adding surface/toric: QECLean lemma directly gives distance L; if adding qLDPC/bicycle: Lean-QEC's automated distance tactic is more general. Keep both hashes and choose per family."
+  },
+  "gross": {
+    "code": "[[144,12,12]]",
+    "family": "bivariate_bicycle_gross",
+    "hash": "c5c72c1f5eeae9da56cbce50d59fadc3d6820f0ec451058a3c39db88e1d05d11",
+    "lean_statement": "def grossCode : StabilizerCodeWithDistance where n:=144; k:=12; d:=12  -- IBM gross [[144,12,12]]",
+    "note": "Verified StabilizerCodeWithDistance in QECLean"
+  },
+  "source": "QECLean https://github.com/Stavan-Jain/QECLean",
+  "toric_L3": {
+    "L": 3,
+    "comparison": "Lean-QEC proves binary symplectic general CSS; QECLean specializes to toric/surface with exact L proof via homology",
+    "family": "toric",
+    "instantiated_hash": "e292587a8a92cc225de4edcc9799a6e9a95c4c4b4763e9966fb2c26615d316e4",
+    "lean_statement": "theorem toric_distance (L : Nat) (h : L \u2265 2) : distance (toricCode L) = L",
+    "paper": "QECLean toric family formalization"
+  },
+  "toric_L5": {
+    "L": 5,
+    "comparison": "Lean-QEC proves binary symplectic general CSS; QECLean specializes to toric/surface with exact L proof via homology",
+    "family": "toric",
+    "instantiated_hash": "bb2806f37dc07bfa88671268ee8bef2086a3e7ba9edc4748515d7770f334d323",
+    "lean_statement": "theorem toric_distance (L : Nat) (h : L \u2265 2) : distance (toricCode L) = L",
+    "paper": "QECLean toric family formalization"
+  },
+  "usefulness": {
+    "bicycle": "Medium \u2014 prefer Lean-QEC for bicycle automation",
+    "gross_144": "Future \u2014 if gross code ingested, QECLean gives certified [[144,12,12]]",
+    "surface_toric": "High \u2014 toric distance L proof reusable; surface d=5/7 already in QECTOR can be tagged with QECLean hash"
+  }
+}

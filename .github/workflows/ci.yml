@@ -30,6 +30,8 @@ jobs:
         run: python -m compileall -q certification math_proofs theorems_v10 claims_v11 formal_verification qector_proof_suite.py preflight.py
       - name: Collection safety
         run: python -m pytest tests --collect-only -q
+      - name: Generate proof-assistant bridge hashes
+        run: python -m formal_verification.proof_hashes --write
       - name: Preflight CERT_STRICT
         run: python preflight.py
       - name: CPU suite
