@@ -1,4 +1,8 @@
-﻿# QECTOR Decoder v3 - Certified Proof Suite
+<p align="center">
+  <img src="https://raw.githubusercontent.com/GuillaumeLessard/.github/main/profile/logo_banner.png" alt="QECTOR" width="70%" />
+</p>
+
+# QECTOR Decoder v3: Certified Proof Suite
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21941046-blue)](https://doi.org/10.5281/zenodo.21941046)
 [![PyPI](https://img.shields.io/pypi/v/qector-decoder-v3)](https://pypi.org/project/qector-decoder-v3/)
