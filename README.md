@@ -284,6 +284,6 @@ CRLF alias (same content, normalized): `962c04a27ed181863b3e323b1fe433d770cc42db
 ## License
 
 Source-available. Free for academic, personal and non-commercial research.
-Commercial use requires a paid licence: <https://qector.store/pricing>
+This proof suite covers the v3 baseline. Commercial use requires a paid licence. Contact [admin@qector.store](mailto:admin@qector.store) for v3 support or [QECTOR Mega licensing](https://qector.store/pricing/).
 
 Contact: <admin@qector.store> · <https://www.qector.store>
