@@ -35,6 +35,7 @@ except ImportError:  # pragma: no cover
     Kind = None  # type: ignore
     HAS_CVC5 = False
 
+from ._cvc5_compat import new_solver
 from .gf2 import syndrome
 
 
@@ -71,7 +72,7 @@ def _cvc5_hcs_sat(H: np.ndarray, s: np.ndarray) -> bool:
     m, n = H.shape
     Hl = (np.asarray(H, dtype=np.int64) % 2).tolist()
     sl = (np.asarray(s, dtype=np.int64) % 2).ravel().tolist()
-    solver = cvc5.Solver()
+    solver = new_solver(cvc5)
     solver.setLogic("QF_BV")
     solver.setOption("produce-models", "true")
     solver.setOption("tlimit", "5000")  # 5s
