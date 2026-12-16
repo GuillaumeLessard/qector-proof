@@ -19,6 +19,7 @@ except ImportError:
     Kind = None  # type: ignore
     HAS_CVC5 = False
 
+from ._cvc5_compat import new_solver
 from .gf2 import syndrome
 
 def _require_cvc5():
@@ -36,7 +37,7 @@ def cvc5_check_Hc_eq_s(H: np.ndarray, s: np.ndarray, c: Optional[np.ndarray] = N
     m, n = H.shape
     assert s.shape[0]==m
 
-    solver = cvc5.Solver()
+    solver = new_solver(cvc5)
     solver.setLogic("QF_BV")
     solver.setOption("produce-models", "true")
     bool_sort = solver.getBooleanSort()
